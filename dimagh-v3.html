@@ -1,0 +1,2704 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a2fd0">
+<meta name="description" content="دماغ: مساعدك الذكي للويب واللاب توب والموبايل مع ملفات، مهام، ذاكرة، بحث، وأوضاع متعددة.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دماغ">
+<title>دماغ — مساعدك الذكي</title>
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const m = document.createElement('link');
+  m.rel = 'manifest';
+  m.href = 'manifest.json';
+  document.head.appendChild(m);
+}
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef2f8;--bg2:#e5ebf5;--card:#ffffff;--ink:#14213d;--mute:#5b6784;--line:#cfd7e8;
+  --brand:#3a2fd0;--brand-soft:#ebe9fc;--on:#ffffff;--sun:#ffb703;
+  --ok:#1f7a4c;--ok-bg:#e6f6ee;--err:#c92a2a;--err-bg:#fdecec;--warn:#b45309;--warn-bg:#fef3c7;
+  --codebg:#f4f6fc;--shadow:0 2px 10px rgba(20,33,61,.06);
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --bg:#0f1326;--bg2:#151a33;--card:#1b2140;--ink:#eef1ff;--mute:#9aa4c7;--line:#2f3761;
+    --brand:#8c83ff;--brand-soft:#262954;--on:#0f1326;--sun:#ffb703;
+    --ok:#5cd69a;--ok-bg:#163129;--err:#ff8787;--err-bg:#381c22;--warn:#f59e0b;--warn-bg:#362912;
+    --codebg:#11162c;--shadow:0 2px 12px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0f1326;--bg2:#151a33;--card:#1b2140;--ink:#eef1ff;--mute:#9aa4c7;--line:#2f3761;
+  --brand:#8c83ff;--brand-soft:#262954;--on:#0f1326;--sun:#ffb703;
+  --ok:#5cd69a;--ok-bg:#163129;--err:#ff8787;--err-bg:#381c22;--warn:#f59e0b;--warn-bg:#362912;
+  --codebg:#11162c;--shadow:0 2px 12px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;overflow:hidden}
+body{
+  background:var(--bg);color:var(--ink);
+  font:400 15px/1.68 'Readex Pro',system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;
+  padding-top:var(--safe-t);padding-bottom:var(--safe-b);
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.55;cursor:not-allowed}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* App Shell */
+.app{display:flex;height:100%;width:100%;position:relative}
+.sidebar{
+  width:278px;flex-shrink:0;background:var(--bg2);border-inline-end:1px solid var(--line);
+  display:flex;flex-direction:column;height:100%;z-index:20;
+}
+.app.sb-collapsed .sidebar{display:none}
+.sb-head{padding:14px 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:6px;font-size:1.45rem;font-weight:700;letter-spacing:-.2px;margin:0}
+.brand .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.ver{font-size:.68rem;font-weight:500;color:var(--brand);background:var(--brand-soft);padding:1px 7px;border-radius:99px;margin-inline-start:2px}
+.icon-btn{
+  width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--mute);background:transparent;border:1px solid transparent;font-size:1rem;flex-shrink:0;
+}
+.icon-btn:hover{background:var(--card);border-color:var(--line);color:var(--ink)}
+.icon-btn.active{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+.sb-top{padding:10px 12px 6px;display:flex;flex-direction:column;gap:8px}
+.new-chat-btn{
+  width:100%;padding:9px 12px;border-radius:12px;background:var(--brand);color:var(--on);
+  font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.new-chat-btn:hover{filter:brightness(1.06)}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:100%;padding:7px 10px 7px 28px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);font-size:.86rem;
+}
+.search-clear{position:absolute;inset-inline-end:6px;color:var(--mute);font-size:.8rem;padding:2px 5px}
+.sb-chats{flex:1;overflow-y:auto;padding:4px 10px 10px;display:flex;flex-direction:column;gap:3px}
+.sb-sec-label{font-size:.73rem;color:var(--mute);padding:6px 6px 2px;font-weight:500}
+.chat-item{
+  display:flex;align-items:center;gap:4px;padding:7px 9px;border-radius:10px;cursor:pointer;
+  border:1px solid transparent;min-width:0;
+}
+.chat-item:hover{background:var(--card)}
+.chat-item.active{background:var(--card);border-color:var(--brand);box-shadow:var(--shadow)}
+.chat-item-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-item-title{font-size:.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item-sub{font-size:.74rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item-acts{display:flex;gap:1px;opacity:.75;flex-shrink:0}
+.chat-item-acts button{width:24px;height:24px;border-radius:7px;font-size:.78rem;display:inline-flex;align-items:center;justify-content:center;color:var(--mute)}
+.chat-item-acts button:hover{background:var(--bg2);color:var(--ink)}
+.chat-item-acts button.danger:hover{color:var(--err)}
+.sb-nav{padding:8px 10px 10px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sb-nav button{
+  padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  font-size:.82rem;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:4px;
+}
+.sb-nav button[aria-selected=true]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.badge{font-size:.7rem;background:var(--bg2);color:var(--mute);padding:0 6px;border-radius:99px;font-weight:500}
+.sb-nav button[aria-selected=true] .badge{background:var(--brand);color:var(--on)}
+.install-btn{
+  margin:0 10px 10px;padding:8px 10px;border-radius:10px;border:1px dashed var(--brand);
+  background:var(--brand-soft);color:var(--brand);font-size:.83rem;font-weight:500;text-align:center;
+}
+
+/* Workspace */
+.workspace{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;background:var(--bg)}
+.topbar{
+  display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);
+  background:var(--card);flex-shrink:0;min-height:52px;
+}
+.topbar-title-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.topbar-title{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-sub{font-size:.74rem;color:var(--mute);background:var(--bg);padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0}
+.topbar-acts{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.mob-nav{display:none;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--card);overflow-x:auto;white-space:nowrap;flex-shrink:0}
+.mob-nav button{padding:9px 2px;font-size:.86rem;color:var(--mute);border-bottom:2px solid transparent}
+.mob-nav button[aria-selected=true]{color:var(--brand);font-weight:700;border-bottom-color:var(--brand)}
+
+main{flex:1;overflow-y:auto;padding:16px}
+.pane{max-width:880px;margin:0 auto;width:100%}
+
+/* Messages */
+.welcome{padding:24px 0 8px;text-align:center}
+.welcome h2{margin:0 0 6px;font-size:1.5rem}
+.welcome p{margin:0 0 16px;color:var(--mute);font-size:.93rem}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;text-align:right}
+.chip{
+  display:block;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:11px 14px;font-size:.9rem;box-shadow:var(--shadow);
+}
+.chip:hover{border-color:var(--brand);background:var(--brand-soft)}
+.m{overflow-wrap:anywhere;margin-bottom:18px}
+.m.user{
+  white-space:pre-wrap;background:var(--brand);color:var(--on);
+  padding:9px 14px;border-radius:18px 4px 18px 18px;width:fit-content;max-width:86%;
+  box-shadow:var(--shadow);
+}
+.m.user .u-files{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.u-file-pill{font-size:.76rem;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.18);color:inherit;direction:ltr;unicode-bidi:isolate}
+.m.assistant{max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 15px;box-shadow:var(--shadow)}
+.m-stream{white-space:pre-wrap}
+.md-body p{margin:0 0 8px}
+.md-body p:last-child{margin-bottom:0}
+.md-body ul,.md-body ol{margin:6px 0 10px;padding-inline-start:22px}
+.md-body li{margin-bottom:4px}
+.md-body blockquote{margin:8px 0;padding:5px 12px;border-inline-start:3px solid var(--brand);color:var(--mute);background:var(--bg);border-radius:6px}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.md-h{font-weight:700;margin:12px 0 6px;line-height:1.4}
+.md-h1{font-size:1.25rem}
+.md-h2{font-size:1.12rem}
+.md-h3,.md-h4{font-size:1.01rem}
+.md-body code{direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--codebg);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86em}
+.md-body a,.m-sources a{color:var(--brand)}
+.m-sources{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:3px}
+.m-sources small{color:var(--mute);font-size:.76rem}
+.m-sources a{font-size:.84rem;text-decoration:none}
+.m-sources a:hover{text-decoration:underline}
+
+/* Code Block */
+.code-box{margin:10px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--codebg);direction:ltr;text-align:left}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:.78rem;color:var(--mute);gap:8px}
+.code-lang{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:lowercase}
+.code-btns{display:flex;gap:6px}
+.code-btns button{padding:2px 9px;font-size:.76rem;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.code-btns button:hover{border-color:var(--brand)}
+.code-box pre{margin:0;padding:10px 12px;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:480px}
+.code-box pre code{background:none;border:0;padding:0;display:inline;font-size:inherit}
+
+/* Generated File Cards inside Chat */
+.file-cards{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.file-card{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);flex-wrap:wrap;
+}
+.file-badge{
+  min-width:44px;height:36px;padding:0 7px;border-radius:9px;background:var(--brand-soft);color:var(--brand);
+  font-family:ui-monospace,Consolas,monospace;font-size:.74rem;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;flex-shrink:0;
+}
+.file-meta{flex:1;min-width:140px;display:flex;flex-direction:column;line-height:1.35}
+.file-meta strong{font-size:.9rem;font-weight:600;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-meta small{font-size:.76rem;color:var(--mute)}
+.file-acts{display:flex;gap:6px;flex-wrap:wrap}
+
+.m-actions{display:flex;gap:10px;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid var(--line);flex-wrap:wrap}
+.m-actions button{font-size:.78rem;color:var(--mute);padding:2px 6px;border-radius:6px}
+.m-actions button:hover{color:var(--ink);background:var(--bg)}
+
+/* Footer / Composer */
+footer{padding:8px 14px 12px;background:var(--card);border-top:1px solid var(--line);flex-shrink:0}
+.composer-wrap{max-width:880px;margin:0 auto;width:100%}
+.opts{display:flex;gap:10px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
+select,input[type=date]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:.86rem}
+.opt-toggle{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;color:var(--mute);padding:4px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;user-select:none}
+.opt-toggle:hover{border-color:var(--brand);color:var(--ink)}
+.opt-toggle.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:500}
+.opt-hint{font-size:.76rem;color:var(--warn);margin-bottom:5px}
+.attach-list{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.att-chip{
+  display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);
+  border-radius:11px;padding:5px 8px;font-size:.8rem;max-width:290px;
+}
+.att-chip img{width:32px;height:32px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.att-chip .att-info{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.att-chip strong{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.att-chip small{color:var(--mute);font-size:.72rem}
+.att-chip button{color:var(--err);font-weight:700;padding:0 4px}
+.prog-wrap{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.prog-bar{height:100%;background:var(--brand);width:0%;transition:width .15s linear}
+.prog-label{font-size:.76rem;color:var(--mute);margin-bottom:4px}
+form.composer{display:flex;gap:8px;align-items:flex-end}
+textarea,input[type=text],input[type=password],input[type=number]{
+  width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px 12px;
+}
+form.composer textarea{flex:1;resize:none;max-height:180px;line-height:1.5}
+.go{background:var(--brand);color:var(--on);border-radius:13px;padding:10px 18px;font-weight:500;white-space:nowrap;flex-shrink:0}
+.go.stop{background:var(--err);color:#fff}
+.mic-btn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--bg);font-size:1.1rem;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.mic-btn.rec{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+
+/* Cards & Lists */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;font-size:1.06rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 4px;flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:150px;overflow-wrap:anywhere}
+.done .grow{text-decoration:line-through;color:var(--mute)}
+.late .grow{color:#d9480f;font-weight:500}
+.prio{font-size:.7rem;padding:1px 7px;border-radius:99px;font-weight:500}
+.prio.high{background:var(--err-bg);color:var(--err)}
+.prio.low{background:var(--bg2);color:var(--mute)}
+.prio.normal{background:var(--brand-soft);color:var(--brand)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.field label{font-size:.86rem;color:var(--mute);font-weight:500}
+.inline-row{display:flex;gap:8px;align-items:center}
+.ltr{direction:ltr;text-align:left}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{border-color:var(--brand)}
+.btn.primary{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.btn.danger{color:var(--err);border-color:var(--err)}
+.btn.sm{padding:4px 9px;font-size:.78rem;border-radius:8px}
+.status{font-size:.85rem;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.status.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+.status.err{color:var(--err);border-color:var(--err);background:var(--err-bg)}
+.status.warn{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
+.hint{color:var(--mute)}
+.small{font-size:.84rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 11px;text-align:center}
+.stat-box strong{display:block;font-size:1.25rem;color:var(--brand)}
+.stat-box span{font-size:.76rem;color:var(--mute)}
+
+/* Drop overlay & Modal & Toast */
+.drop-overlay{
+  position:fixed;inset:0;background:rgba(58,47,208,.18);border:3px dashed var(--brand);
+  z-index:90;display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+.drop-overlay div{background:var(--card);padding:18px 28px;border-radius:16px;font-weight:700;font-size:1.1rem;border:1px solid var(--brand);box-shadow:var(--shadow)}
+.modal-bg{
+  position:fixed;inset:0;background:rgba(10,14,32,.56);z-index:80;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  width:min(820px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.3);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0;font-size:1rem;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal-body{flex:1;overflow:auto;padding:12px 14px}
+.modal-body pre{margin:0;direction:ltr;text-align:left;background:var(--codebg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;white-space:pre}
+.modal-body iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:.84rem;
+  z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center;
+}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:19}
+
+@media(max-width:899px){
+  .sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;transform:translateX(100%);transition:transform .18s ease}
+  html[dir=ltr] .sidebar{transform:translateX(-100%)}
+  .app.sb-open .sidebar{transform:translateX(0)}
+  .app.sb-open .sb-backdrop{display:block}
+  .app.sb-collapsed .sidebar{display:flex}
+  .mob-nav{display:flex}
+  main{padding:12px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
+    <div class="sb-head">
+      <div class="brand">دماغ<span class="dot"></span><span class="ver">v3</span></div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn" id="themeBtnSide" title="تغيير المظهر" aria-label="تغيير المظهر">🌓</button>
+        <button class="icon-btn" id="sbCloseBtn" title="إخفاء القائمة" aria-label="إخفاء القائمة">✕</button>
+      </div>
+    </div>
+    <div class="sb-top">
+      <button class="new-chat-btn" id="newChatBtn">+ محادثة جديدة</button>
+      <div class="search-box">
+        <input type="text" id="chatSearch" placeholder="ابحث في المحادثات… (Ctrl+K)" aria-label="البحث في المحادثات">
+        <button class="search-clear" id="chatSearchClear" hidden title="مسح البحث">✕</button>
+      </div>
+    </div>
+    <div class="sb-chats" id="sbChats"></div>
+    <button class="install-btn" id="installBtn" hidden>📲 تثبيت «دماغ» كتطبيق</button>
+    <div class="sb-nav" id="sbNav">
+      <button data-t="chat"><span>الشات</span><span class="badge" id="bChat">0</span></button>
+      <button data-t="files"><span>الملفات</span><span class="badge" id="bFiles">0</span></button>
+      <button data-t="tasks"><span>المهام</span><span class="badge" id="bTasks">0</span></button>
+      <button data-t="mem"><span>الذاكرة</span><span class="badge" id="bMem">0</span></button>
+      <button data-t="settings" style="grid-column:1 / -1"><span>الإعدادات والنسخ الاحتياطي</span><span>⚙️</span></button>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <button class="icon-btn" id="sbToggleBtn" title="القائمة" aria-label="إظهار أو إخفاء القائمة">☰</button>
+      <div class="topbar-title-wrap">
+        <span class="topbar-title" id="topTitle">دماغ</span>
+        <span class="topbar-sub" id="topSub" hidden></span>
+      </div>
+      <div class="topbar-acts" id="topActs">
+        <button class="icon-btn" id="topRenameBtn" title="تغيير اسم المحادثة" aria-label="تغيير اسم المحادثة" hidden>✏️</button>
+        <button class="icon-btn" id="topExportBtn" title="تصدير المحادثة كملف" aria-label="تصدير المحادثة" hidden>💾</button>
+        <button class="icon-btn" id="themeBtnTop" title="تغيير المظهر" aria-label="تغيير المظهر">🌓</button>
+      </div>
+    </header>
+    <nav class="mob-nav" id="mobNav" aria-label="التبويبات">
+      <button data-t="chat">الشات</button>
+      <button data-t="chats">محادثاتي</button>
+      <button data-t="files">الملفات</button>
+      <button data-t="tasks">المهام</button>
+      <button data-t="mem">الذاكرة</button>
+      <button data-t="settings">الإعدادات</button>
+    </nav>
+    <main id="view" aria-live="polite"></main>
+    <footer id="footer">
+      <div class="composer-wrap">
+        <div class="opts" id="opts">
+          <select id="mode" aria-label="الوضع">
+            <option value="">عام</option>
+            <option value="برمجة: كود كامل شغال مع شرح واضح وعملي. لو الكود كبير أو متعدد الملفات استخدم أدوات الملفات (create_file / append_to_file / bundle_zip).">برمجة</option>
+            <option value="جيمنج وماينكرافت: نصايح وأوامر ومودات وتظبيط الأداء لـ 60 فريم">جيمنج</option>
+            <option value="كتابة قصص: حبكة وشخصيات وإخراج إبداعي. لو القصة طويلة اكتبها في ملف.">قصص</option>
+            <option value="تحليل وبيانات: جداول، CSV، ملفات منظمة، وخطوات عملية">بيانات وملفات</option>
+          </select>
+          <label class="opt-toggle" id="webL"><input type="checkbox" id="web" hidden> 🌐 بحث</label>
+          <label class="opt-toggle" id="imgL">📷 صورة<input type="file" id="img" accept="image/*" multiple hidden></label>
+          <label class="opt-toggle" id="fileL">📎 ملف<input type="file" id="fileIn" multiple hidden></label>
+          <span class="small hint" id="fileHint" hidden></span>
+        </div>
+        <div class="opts" id="taskOpts" hidden>
+          <input type="date" id="due" aria-label="ميعاد المهمة">
+          <select id="prio" aria-label="أولوية المهمة">
+            <option value="normal">أولوية عادية</option>
+            <option value="high">عالية 🔥</option>
+            <option value="low">منخفضة</option>
+          </select>
+        </div>
+        <div class="opt-hint" id="webHint" hidden>وضع البحث شغال — أدوات المهام والذاكرة والملفات بتتوقف مؤقتًا أثناء البحث (اطفي «بحث» لاستخدامها).</div>
+        <div id="attachList" class="attach-list" hidden></div>
+        <div id="progLabel" class="prog-label" hidden></div>
+        <div id="progWrap" class="prog-wrap" hidden><div id="progBar" class="prog-bar"></div></div>
+        <form class="composer" id="f">
+          <button type="button" class="mic-btn" id="micBtn" title="إملاء بالصوت" aria-label="إملاء بالصوت" hidden>🎤</button>
+          <textarea id="q" rows="2" placeholder="اكتب أي حاجة… (تقدر تسحب ملف أو تلصق صورة)"></textarea>
+          <button type="submit" class="go" id="go">ابعت</button>
+        </form>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<div class="drop-overlay" id="dropOverlay" hidden><div>📥 سيب الملفات هنا لإرفاقها في الشات</div></div>
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">معاينة</h3>
+      <button class="icon-btn" id="modalClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const DATA_KEY = 'dimagh';
+const CFG_KEY = 'dimagh_cfg';
+const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+const UPLOAD_BASE = 'https://generativelanguage.googleapis.com/upload/v1beta/files';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const PRESET_MODELS = ['gemini-3.5-flash-lite'];
+const MAX_IMG_DIM = 1280;
+const IMG_QUALITY = 0.84;
+const IMG_COMPRESS_THRESHOLD = 320 * 1024;
+const TEXT_INLINE_MAX = 450 * 1024;
+const INLINE_BIN_MAX = 15 * 1024 * 1024;
+const UPLOAD_CHUNK_SIZE = 8 * 1024 * 1024; // 8 MiB required chunk granularity for resumable upload
+const MAX_TOOL_STEPS = 8;
+
+const isTouch = matchMedia('(pointer:coarse)').matches;
+const uid = (p = 'id') => p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+const today = () => new Date().toLocaleDateString('en-CA');
+const nowIso = () => new Date().toISOString();
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null && text !== '') n.textContent = String(text);
+  return n;
+};
+const fmtBytes = n => {
+  n = Number(n || 0);
+  if (n < 1024) return n + ' بايت';
+  if (n < 1024 * 1024) return (n < 10240 ? (n / 1024).toFixed(1) : Math.round(n / 1024)) + ' ك.ب';
+  if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' ميجا';
+  return (n / (1024 * 1024 * 1024)).toFixed(2) + ' جيجا';
+};
+const fmtDate = iso => {
+  if (!iso) return '';
+  try { return new Date(iso).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' }); }
+  catch (e) { return String(iso).slice(0, 10); }
+};
+const safeName = (name, fallback = 'file.txt') => {
+  let s = String(name || fallback).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').trim();
+  s = s.replace(/^\.+/, '');
+  return s.slice(0, 120) || fallback;
+};
+const extOf = name => {
+  const m = String(name || '').toLowerCase().match(/\.([a-z0-9]{1,10})$/);
+  return m ? m[1] : '';
+};
+
+const EXT_MIME = {
+  txt: 'text/plain;charset=utf-8', md: 'text/markdown;charset=utf-8', log: 'text/plain;charset=utf-8',
+  csv: 'text/csv;charset=utf-8', tsv: 'text/tab-separated-values;charset=utf-8',
+  json: 'application/json;charset=utf-8', xml: 'application/xml;charset=utf-8',
+  yaml: 'text/yaml;charset=utf-8', yml: 'text/yaml;charset=utf-8',
+  html: 'text/html;charset=utf-8', htm: 'text/html;charset=utf-8',
+  css: 'text/css;charset=utf-8', js: 'text/javascript;charset=utf-8', mjs: 'text/javascript;charset=utf-8',
+  ts: 'text/typescript;charset=utf-8', jsx: 'text/plain;charset=utf-8', tsx: 'text/plain;charset=utf-8',
+  py: 'text/x-python;charset=utf-8', sql: 'text/plain;charset=utf-8',
+  sh: 'text/x-shellscript;charset=utf-8', bat: 'text/plain;charset=utf-8', ps1: 'text/plain;charset=utf-8',
+  gd: 'text/plain;charset=utf-8', tscn: 'text/plain;charset=utf-8', tres: 'text/plain;charset=utf-8',
+  shader: 'text/plain;charset=utf-8', glsl: 'text/plain;charset=utf-8',
+  c: 'text/plain;charset=utf-8', cpp: 'text/plain;charset=utf-8', h: 'text/plain;charset=utf-8',
+  java: 'text/plain;charset=utf-8', cs: 'text/plain;charset=utf-8', ini: 'text/plain;charset=utf-8',
+  cfg: 'text/plain;charset=utf-8', toml: 'text/plain;charset=utf-8', env: 'text/plain;charset=utf-8',
+  svg: 'image/svg+xml;charset=utf-8',
+  pdf: 'application/pdf', zip: 'application/zip',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+  mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4', flac: 'audio/flac',
+  mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', mkv: 'video/x-matroska',
+  doc: 'application/msword', rtf: 'application/rtf'
+};
+const TEXT_EXTS = new Set([
+  'txt','md','log','csv','tsv','json','xml','yaml','yml','html','htm','css','js','mjs','ts','jsx','tsx',
+  'py','sql','sh','bat','ps1','gd','tscn','tres','shader','glsl','c','cpp','h','hpp','java','cs','go','rs',
+  'php','rb','ini','cfg','toml','env','svg','gitignore','mcfunction','lang','properties','rtf','srt','vtt'
+]);
+const guessMime = (name, provided) => {
+  if (provided && provided !== 'application/octet-stream') return provided;
+  return EXT_MIME[extOf(name)] || provided || 'application/octet-stream';
+};
+const isTextFile = (name, mime) => {
+  const m = String(mime || '').toLowerCase();
+  if (m.startsWith('text/') || m.includes('json') || m.includes('xml') || m.includes('javascript') || m.includes('svg')) return true;
+  return TEXT_EXTS.has(extOf(name));
+};
+const isPreviewableText = (name, mime) => isTextFile(name, mime);
+
+/* --- Toast --- */
+let toastTimer = null;
+function toast(msg, ms = 2400) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+/* --- Clipboard --- */
+function copyText(text, btn, doneLabel) {
+  const orig = btn ? (btn.dataset.orig || (btn.dataset.orig = btn.textContent)) : '';
+  const ok = () => {
+    if (btn) {
+      btn.textContent = doneLabel || 'اتنسخ ✓';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.textContent = orig; }, 1400);
+    } else {
+      toast('اتنسخ ✓');
+    }
+  };
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.focus();
+      ta.select();
+      const copied = document.execCommand('copy');
+      ta.remove();
+      if (copied) ok();
+    } catch (e) { toast('تعذّر النسخ'); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  } else fallback();
+}
+
+/* --- Pure JS ZIP Builder (CRC32 + STORE, UTF-8 flag 0x0800) --- */
+const CRC_TABLE = (() => {
+  const tbl = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[i] = c >>> 0;
+  }
+  return tbl;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function dosDateTime(date = new Date()) {
+  const yr = Math.max(1980, date.getFullYear());
+  const time = ((date.getHours() & 0x1F) << 11) | ((date.getMinutes() & 0x3F) << 5) | ((date.getSeconds() >> 1) & 0x1F);
+  const dt = (((yr - 1980) & 0x7F) << 9) | (((date.getMonth() + 1) & 0x0F) << 5) | (date.getDate() & 0x1F);
+  return { time, dt };
+}
+function buildZipBlob(entries) {
+  const enc = new TextEncoder();
+  const { time, dt } = dosDateTime();
+  const parts = [];
+  const central = [];
+  const used = new Set();
+  let offset = 0;
+
+  for (const raw of entries) {
+    let name = safeName(raw.name || 'file.txt').replace(/^\/+/, '');
+    if (used.has(name.toLowerCase())) {
+      const dot = name.lastIndexOf('.');
+      const base = dot > 0 ? name.slice(0, dot) : name;
+      const ex = dot > 0 ? name.slice(dot) : '';
+      let k = 2;
+      while (used.has((base + '_' + k + ex).toLowerCase())) k++;
+      name = base + '_' + k + ex;
+    }
+    used.add(name.toLowerCase());
+    const nameBytes = enc.encode(name);
+    const data = raw.data instanceof Uint8Array ? raw.data : new Uint8Array(raw.data);
+    const crc = crc32(data);
+    const size = data.byteLength;
+
+    const lfh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lfh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, time, true);
+    lv.setUint16(12, dt, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    lfh.set(nameBytes, 30);
+
+    const cdh = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(cdh.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, time, true);
+    cv.setUint16(14, dt, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    cdh.set(nameBytes, 46);
+
+    parts.push(lfh, data);
+    central.push(cdh);
+    offset += lfh.byteLength + size;
+  }
+
+  let cdSize = 0;
+  for (const c of central) { parts.push(c); cdSize += c.byteLength; }
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, central.length, true);
+  ev.setUint16(10, central.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  parts.push(eocd);
+
+  return new Blob(parts, { type: 'application/zip' });
+}
+
+/* --- IndexedDB File Library (handles multi-MB files cleanly outside localStorage) --- */
+const FileDB = {
+  db: null,
+  mem: new Map(),
+  failed: false,
+  async open() {
+    if (this.db) return this.db;
+    if (this.failed || typeof indexedDB === 'undefined') return null;
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('dimagh_files_db', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('files')) {
+            db.createObjectStore('files', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => { this.db = req.result; resolve(this.db); };
+        req.onerror = () => { this.failed = true; resolve(null); };
+      } catch (e) { this.failed = true; resolve(null); }
+    });
+  },
+  async put(rec) {
+    const db = await this.open();
+    if (!db) { this.mem.set(rec.id, rec); return rec; }
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put(rec);
+      tx.oncomplete = () => resolve(rec);
+      tx.onerror = () => { this.mem.set(rec.id, rec); resolve(rec); };
+    });
+  },
+  async get(id) {
+    const db = await this.open();
+    if (!db) return this.mem.get(id) || null;
+    return new Promise(resolve => {
+      const tx = db.transaction('files', 'readonly');
+      const r = tx.objectStore('files').get(id);
+      r.onsuccess = () => resolve(r.result || this.mem.get(id) || null);
+      r.onerror = () => resolve(this.mem.get(id) || null);
+    });
+  },
+  async delete(id) {
+    this.mem.delete(id);
+    const db = await this.open();
+    if (!db) return;
+    return new Promise(resolve => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  },
+  async listMeta() {
+    const items = [];
+    const db = await this.open();
+    if (!db) {
+      this.mem.forEach(r => items.push({ id: r.id, name: r.name, mime: r.mime, size: r.size, createdAt: r.createdAt, updatedAt: r.updatedAt, source: r.source, chatId: r.chatId }));
+      return items.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    }
+    return new Promise(resolve => {
+      const tx = db.transaction('files', 'readonly');
+      const req = tx.objectStore('files').openCursor();
+      req.onsuccess = () => {
+        const cur = req.result;
+        if (cur) {
+          const r = cur.value;
+          items.push({ id: r.id, name: r.name, mime: r.mime, size: r.size, createdAt: r.createdAt, updatedAt: r.updatedAt, source: r.source, chatId: r.chatId });
+          cur.continue();
+        } else {
+          items.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+          resolve(items);
+        }
+      };
+      req.onerror = () => resolve(items);
+    });
+  },
+  async clearAll() {
+    this.mem.clear();
+    const db = await this.open();
+    if (!db) return;
+    return new Promise(resolve => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+};
+
+let filesMeta = [];
+async function refreshFilesMeta() {
+  filesMeta = await FileDB.listMeta();
+  updateBadges();
+}
+async function saveFileToLibrary(name, dataOrBlob, mime, source = 'ai', chatId = '') {
+  const cleanName = safeName(name, 'dimagh-file.txt');
+  const finalMime = guessMime(cleanName, mime);
+  let blob;
+  if (dataOrBlob instanceof Blob) {
+    blob = dataOrBlob.type ? dataOrBlob : new Blob([dataOrBlob], { type: finalMime });
+  } else {
+    let payload = dataOrBlob;
+    // Add UTF-8 BOM to CSV so Excel renders Arabic cleanly
+    if (extOf(cleanName) === 'csv' && typeof payload === 'string' && !payload.startsWith('\uFEFF')) {
+      payload = '\uFEFF' + payload;
+    }
+    blob = new Blob([payload], { type: finalMime });
+  }
+  const now = nowIso();
+  const rec = { id: uid('f'), name: cleanName, mime: finalMime, size: blob.size, blob, createdAt: now, updatedAt: now, source, chatId };
+  await FileDB.put(rec);
+  await refreshFilesMeta();
+  return { id: rec.id, name: rec.name, mime: rec.mime, size: rec.size };
+}
+function findFileMeta(target) {
+  const q = String(target || '').trim().toLowerCase();
+  if (!q) return null;
+  return filesMeta.find(f => f.id === target)
+    || filesMeta.find(f => f.name.toLowerCase() === q)
+    || filesMeta.find(f => f.name.toLowerCase().includes(q))
+    || null;
+}
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = safeName(filename, 'download');
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 12000);
+}
+async function downloadLibraryFile(idOrMeta) {
+  const id = typeof idOrMeta === 'string' ? idOrMeta : idOrMeta.id;
+  const rec = await FileDB.get(id);
+  if (!rec || !rec.blob) { toast('الملف مش موجود أو اتمسح من المكتبة.'); return; }
+  triggerDownload(rec.blob, rec.name);
+  toast('جاري تحميل ' + rec.name);
+}
+
+/* --- State & Persistence --- */
+let S = { chats: [], cur: 0, tasks: [], mem: [] };
+let CFG = {
+  apiKey: '',
+  model: DEFAULT_MODEL,
+  theme: 'auto',
+  sysPrompt: '',
+  enterToSend: !isTouch,
+  ctxLimit: 14,
+  streaming: true
+};
+let fetchedModels = [];
+let pendingAtts = [];
+let lastTurnAtts = { msg: null, atts: [] };
+let tab = 'chat', ctl = null, chatFilter = '', selectedFileIds = new Set();
+let deferredInstallPrompt = null;
+let recog = null, isListening = false;
+
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(DATA_KEY) || '{}')); } catch (e) {}
+try { CFG = Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || '{}')); } catch (e) {}
+if (!CFG.model) CFG.model = DEFAULT_MODEL;
+if (typeof CFG.enterToSend !== 'boolean') CFG.enterToSend = !isTouch;
+if (typeof CFG.streaming !== 'boolean') CFG.streaming = true;
+if (!CFG.ctxLimit || CFG.ctxLimit < 4) CFG.ctxLimit = 14;
+if (!['auto', 'light', 'dark'].includes(CFG.theme)) CFG.theme = 'auto';
+
+// Migrate old v1/v2 data safely without losing anything
+if (S.chat && S.chat.length) {
+  S.chats.push({ id: uid('c'), title: '', pinned: false, msgs: S.chat, createdAt: nowIso(), updatedAt: nowIso() });
+}
+delete S.chat;
+if (!Array.isArray(S.chats)) S.chats = [];
+if (!Array.isArray(S.tasks)) S.tasks = [];
+if (!Array.isArray(S.mem)) S.mem = [];
+S.chats.forEach(c => {
+  if (!c.id) c.id = uid('c');
+  if (!Array.isArray(c.msgs)) c.msgs = [];
+  if (typeof c.title !== 'string') c.title = '';
+  if (typeof c.pinned !== 'boolean') c.pinned = false;
+  if (!c.updatedAt) c.updatedAt = nowIso();
+});
+S.tasks.forEach(t => {
+  if (!t.id) t.id = uid('t');
+  if (!t.priority) t.priority = 'normal';
+});
+S.mem.forEach(m => {
+  if (!m.id) m.id = uid('m');
+});
+if (!S.chats.length) S.chats.push({ id: uid('c'), title: '', pinned: false, msgs: [], createdAt: nowIso(), updatedAt: nowIso() });
+if (S.cur < 0 || S.cur >= S.chats.length) S.cur = 0;
+
+const C = () => S.chats[S.cur] || S.chats[S.cur = 0];
+const chatTitle = c => {
+  if (c.title && c.title.trim()) return c.title.trim();
+  const firstUser = (c.msgs || []).find(m => m.role === 'user' && (m.content || '').trim());
+  if (!firstUser) return 'محادثة جديدة';
+  return firstUser.content.replace(/^[📷📎]\s*/, '').slice(0, 42);
+};
+const save = () => {
+  S.chats.forEach(c => { if (c.msgs.length > 80) c.msgs = c.msgs.slice(-80); });
+  try { localStorage.setItem(DATA_KEY, JSON.stringify(S)); }
+  catch (e) { toast('ذاكرة المتصفح ممتلئة — امسح محادثات قديمة أو صدّر نسخة احتياطية.'); }
+  updateBadges();
+};
+const saveCfg = () => {
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); return true; }
+  catch (e) { return false; }
+};
+
+function applyTheme() {
+  if (CFG.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', CFG.theme);
+  const label = CFG.theme === 'dark' ? '🌙' : CFG.theme === 'light' ? '☀️' : '🌓';
+  const title = CFG.theme === 'dark' ? 'المظهر: غامق (اضغط للتبديل)' : CFG.theme === 'light' ? 'المظهر: فاتح (اضغط للتبديل)' : 'المظهر: تلقائي (اضغط للتبديل)';
+  [$('themeBtnSide'), $('themeBtnTop')].forEach(b => { if (b) { b.textContent = label; b.title = title; } });
+}
+function cycleTheme() {
+  CFG.theme = CFG.theme === 'auto' ? 'dark' : CFG.theme === 'dark' ? 'light' : 'auto';
+  saveCfg();
+  applyTheme();
+  toast('المظهر: ' + (CFG.theme === 'dark' ? 'غامق' : CFG.theme === 'light' ? 'فاتح' : 'تلقائي'));
+}
+applyTheme();
+
+/* --- Modal --- */
+function openModal(title, bodyNode, footButtons = []) {
+  $('modalTitle').textContent = title;
+  $('modalBody').textContent = '';
+  $('modalBody').append(bodyNode);
+  $('modalFoot').textContent = '';
+  footButtons.forEach(b => $('modalFoot').append(b));
+  $('modalBg').hidden = false;
+}
+function closeModal() {
+  $('modalBg').hidden = true;
+  $('modalBody').textContent = '';
+  $('modalFoot').textContent = '';
+}
+$('modalClose').onclick = closeModal;
+$('modalBg').onclick = e => { if (e.target === $('modalBg')) closeModal(); };
+
+async function previewLibraryFile(id) {
+  const rec = await FileDB.get(id);
+  if (!rec || !rec.blob) { toast('الملف مش موجود.'); return; }
+  const wrap = el('div');
+  const dlBtn = el('button', 'btn primary', '⬇️ تحميل الملف');
+  dlBtn.onclick = () => triggerDownload(rec.blob, rec.name);
+  const closeBtn = el('button', 'btn', 'إغلاق');
+  closeBtn.onclick = closeModal;
+  const foot = [dlBtn, closeBtn];
+
+  const m = String(rec.mime || '').toLowerCase();
+  if (m.startsWith('image/') && !m.includes('svg')) {
+    const url = URL.createObjectURL(rec.blob);
+    const img = el('img');
+    img.src = url;
+    img.style.maxWidth = '100%';
+    img.style.borderRadius = '10px';
+    img.onload = () => URL.revokeObjectURL(url);
+    wrap.append(img);
+    openModal(rec.name + ' (' + fmtBytes(rec.size) + ')', wrap, foot);
+    return;
+  }
+  if (!isPreviewableText(rec.name, rec.mime)) {
+    wrap.append(el('p', 'hint', 'نوع الملف ده (' + rec.mime + ' — ' + fmtBytes(rec.size) + ') ملوش معاينة نصية. اضغط تحميل عشان تفتحه على جهازك.'));
+    openModal(rec.name, wrap, foot);
+    return;
+  }
+
+  const MAX_PREV = 200 * 1024;
+  let content = await rec.blob.slice(0, MAX_PREV).text();
+  const truncated = rec.size > MAX_PREV;
+  if (truncated) content += '\n\n... (تم عرض أول 200 ك.ب فقط للمحافظة على السرعة — حمّل الملف الكامل لرؤية الباقي)';
+
+  const pre = el('pre', '', content);
+  const isHtmlOrSvg = ['html', 'htm', 'svg'].includes(extOf(rec.name));
+  if (isHtmlOrSvg && !truncated) {
+    const fullText = await rec.blob.text();
+    const toggle = el('button', 'btn', '👁 معاينة معزولة');
+    let showingFrame = false;
+    toggle.onclick = () => {
+      showingFrame = !showingFrame;
+      wrap.textContent = '';
+      if (showingFrame) {
+        const frame = document.createElement('iframe');
+        frame.setAttribute('sandbox', '');
+        frame.srcdoc = extOf(rec.name) === 'svg'
+          ? '<!doctype html><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh">' + fullText + '</body>'
+          : fullText;
+        wrap.append(frame);
+        toggle.textContent = '</> عرض الكود';
+      } else {
+        wrap.append(pre);
+        toggle.textContent = '👁 معاينة معزولة';
+      }
+    };
+    foot.unshift(toggle);
+  }
+  const copyBtn = el('button', 'btn', 'نسخ النص');
+  copyBtn.onclick = () => copyText(content, copyBtn, 'اتنسخ ✓');
+  foot.unshift(copyBtn);
+  wrap.append(pre);
+  openModal(rec.name + ' (' + fmtBytes(rec.size) + ')', wrap, foot);
+}
+
+/* --- Markdown Renderer (pure DOM, zero innerHTML XSS) --- */
+function appendInline(parent, text) {
+  const re = /(`[^`\n]+`|\*\*[^*\n]+?\*\*|__[^_\n]+__|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|\*[^*\s](?:[^*\n]*?[^*\s])?\*)/g;
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parent.append(text.slice(last, m.index));
+    const tok = m[0];
+    if (tok.startsWith('`')) {
+      const c = el('code', '', tok.slice(1, -1));
+      c.dir = 'ltr';
+      parent.append(c);
+    } else if (tok.startsWith('**') || tok.startsWith('__')) {
+      const s = el('strong');
+      appendInline(s, tok.slice(2, -2));
+      parent.append(s);
+    } else if (tok.startsWith('[')) {
+      const lm = tok.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      if (lm) {
+        const a = el('a', '', lm[1]);
+        a.href = lm[2];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        parent.append(a);
+      } else parent.append(tok);
+    } else if (tok.startsWith('*') && tok.length >= 3) {
+      const em = el('em');
+      appendInline(em, tok.slice(1, -1));
+      parent.append(em);
+    } else parent.append(tok);
+    last = m.index + tok.length;
+  }
+  if (last < text.length) parent.append(text.slice(last));
+}
+const LANG_EXT = {
+  python:'py', py:'py', javascript:'js', js:'js', typescript:'ts', ts:'ts',
+  html:'html', css:'css', json:'json', csv:'csv', xml:'xml', svg:'svg',
+  sql:'sql', bash:'sh', sh:'sh', powershell:'ps1', ps1:'ps1', bat:'bat', cmd:'bat',
+  gdscript:'gd', gd:'gd', cpp:'cpp', c:'c', java:'java', csharp:'cs', cs:'cs',
+  yaml:'yml', yml:'yml', markdown:'md', md:'md', php:'php', go:'go', rust:'rs', ini:'ini'
+};
+function makeCodeBox(lang, code) {
+  const box = el('div', 'code-box');
+  const head = el('div', 'code-head');
+  const label = el('span', 'code-lang', lang || 'code');
+  const btns = el('div', 'code-btns');
+  const dlBtn = el('button', '', 'تحميل');
+  dlBtn.type = 'button';
+  dlBtn.onclick = () => {
+    const ex = LANG_EXT[(lang || '').toLowerCase()] || 'txt';
+    const fname = 'dimagh-snippet.' + ex;
+    triggerDownload(new Blob([code], { type: guessMime(fname) }), fname);
+  };
+  const copyBtn = el('button', '', 'نسخ');
+  copyBtn.type = 'button';
+  copyBtn.onclick = () => copyText(code, copyBtn, 'اتنسخ ✓');
+  btns.append(dlBtn, copyBtn);
+  head.append(label, btns);
+  const pre = el('pre');
+  pre.append(el('code', '', code));
+  box.append(head, pre);
+  return box;
+}
+function renderMd(container, rawText) {
+  const lines = String(rawText || '').replace(/\r\n?/g, '\n').split('\n');
+  let inCode = false, codeLang = '', codeLines = [];
+  let pLines = [], listEl = null, listTag = '', quoteEl = null;
+
+  const flushP = () => {
+    if (!pLines.length) return;
+    const p = el('p');
+    pLines.forEach((ln, idx) => {
+      if (idx > 0) p.append(document.createElement('br'));
+      appendInline(p, ln);
+    });
+    container.append(p);
+    pLines = [];
+  };
+  const flushList = () => { listEl = null; listTag = ''; };
+  const flushQuote = () => { quoteEl = null; };
+  const flushAll = () => { flushP(); flushList(); flushQuote(); };
+
+  for (const line of lines) {
+    const fence = line.match(/^\s*```(.*)$/);
+    if (fence) {
+      if (!inCode) { flushAll(); inCode = true; codeLang = fence[1].trim(); codeLines = []; }
+      else { container.append(makeCodeBox(codeLang, codeLines.join('\n'))); inCode = false; codeLang = ''; codeLines = []; }
+      continue;
+    }
+    if (inCode) { codeLines.push(line); continue; }
+    if (/^\s*$/.test(line)) { flushAll(); continue; }
+    const h = line.match(/^(#{1,4})\s+(.+)$/);
+    if (h) { flushAll(); const hd = el('div', 'md-h md-h' + h[1].length); appendInline(hd, h[2]); container.append(hd); continue; }
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) { flushAll(); container.append(el('hr')); continue; }
+    const ul = line.match(/^\s*[-*•]\s+(.+)$/);
+    if (ul) {
+      flushP(); flushQuote();
+      if (listTag !== 'ul') { listEl = el('ul'); container.append(listEl); listTag = 'ul'; }
+      const li = el('li'); appendInline(li, ul[1]); listEl.append(li); continue;
+    }
+    const ol = line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (ol) {
+      flushP(); flushQuote();
+      if (listTag !== 'ol') { listEl = el('ol'); container.append(listEl); listTag = 'ol'; }
+      const li = el('li'); appendInline(li, ol[1]); listEl.append(li); continue;
+    }
+    const qt = line.match(/^>\s?(.*)$/);
+    if (qt) {
+      flushP(); flushList();
+      if (!quoteEl) { quoteEl = el('blockquote'); container.append(quoteEl); }
+      if (quoteEl.childNodes.length) quoteEl.append(document.createElement('br'));
+      appendInline(quoteEl, qt[1]); continue;
+    }
+    flushList(); flushQuote();
+    pLines.push(line);
+  }
+  if (inCode) container.append(makeCodeBox(codeLang, codeLines.join('\n')));
+  flushAll();
+}
+
+/* --- Export Helper Modal (Save response as file) --- */
+function openSaveAsFileModal(content, suggestedBase = 'dimagh-output') {
+  const wrap = el('div');
+  const f1 = el('div', 'field');
+  f1.append(el('label', '', 'اسم الملف'));
+  const nameIn = el('input'); nameIn.type = 'text'; nameIn.className = 'ltr'; nameIn.value = suggestedBase + '.md';
+  f1.append(nameIn);
+  const presets = el('div', 'btn-row');
+  ['md', 'txt', 'html', 'json', 'csv', 'py', 'js'].forEach(ex => {
+    const b = el('button', 'btn sm', '.' + ex);
+    b.onclick = () => {
+      const base = nameIn.value.replace(/\.[^.]+$/, '') || suggestedBase;
+      nameIn.value = base + '.' + ex;
+    };
+    presets.append(b);
+  });
+  wrap.append(f1, presets);
+
+  const saveLib = el('button', 'btn', '💾 حفظ في مكتبة الملفات');
+  saveLib.onclick = async () => {
+    const nm = safeName(nameIn.value, suggestedBase + '.txt');
+    await saveFileToLibrary(nm, content, guessMime(nm), 'saved', C().id);
+    toast('اتحفظ في المكتبة: ' + nm);
+    closeModal();
+  };
+  const dlNow = el('button', 'btn primary', '⬇️ تحميل مباشرة');
+  dlNow.onclick = () => {
+    const nm = safeName(nameIn.value, suggestedBase + '.txt');
+    let out = content;
+    if (extOf(nm) === 'html') {
+      const esc = String(content).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      out = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+nm+'</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.7;white-space:pre-wrap}</style></head><body>'+esc+'</body></html>';
+    } else if (extOf(nm) === 'csv' && !out.startsWith('\uFEFF')) out = '\uFEFF' + out;
+    triggerDownload(new Blob([out], { type: guessMime(nm) }), nm);
+    closeModal();
+  };
+  const cancel = el('button', 'btn', 'إلغاء'); cancel.onclick = closeModal;
+  openModal('حفظ الرد كملف', wrap, [dlNow, saveLib, cancel]);
+}
+
+function buildFileCard(fRef) {
+  const exists = filesMeta.some(x => x.id === fRef.id);
+  const card = el('div', 'file-card');
+  const ext = extOf(fRef.name) || 'file';
+  card.append(el('span', 'file-badge', ext.slice(0, 5)));
+  const meta = el('div', 'file-meta');
+  meta.append(el('strong', '', fRef.name));
+  meta.append(el('small', '', exists ? fmtBytes(fRef.size) : 'اتمسح من المكتبة'));
+  card.append(meta);
+  if (exists) {
+    const acts = el('div', 'file-acts');
+    const prev = el('button', 'btn sm', 'معاينة');
+    prev.onclick = () => previewLibraryFile(fRef.id);
+    const dl = el('button', 'btn sm primary', '⬇️ تحميل');
+    dl.onclick = () => downloadLibraryFile(fRef.id);
+    acts.append(prev, dl);
+    card.append(acts);
+  }
+  return card;
+}
+
+function bubble(m, isLast) {
+  if (m.role === 'user') {
+    const d = el('div', 'm user', m.content || '');
+    if (m.attNames && m.attNames.length) {
+      const box = el('div', 'u-files');
+      m.attNames.forEach(n => box.append(el('span', 'u-file-pill', '📎 ' + n)));
+      d.append(box);
+    }
+    return d;
+  }
+  const d = el('div', 'm assistant');
+  const body = el('div', 'md-body');
+  renderMd(body, m.content || '');
+  d.append(body);
+
+  if (m.files && m.files.length) {
+    const fc = el('div', 'file-cards');
+    m.files.forEach(f => fc.append(buildFileCard(f)));
+    d.append(fc);
+  }
+
+  const srcs = (m.sources || []).slice(0, 5).filter(s => /^https?:\/\//.test(s.url));
+  if (srcs.length) {
+    const sBox = el('div', 'm-sources');
+    sBox.append(el('small', '', 'المصادر:'));
+    srcs.forEach(s => {
+      const a = el('a', '', s.title || s.url);
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      sBox.append(a);
+    });
+    d.append(sBox);
+  }
+
+  const acts = el('div', 'm-actions');
+  const copyBtn = el('button', '', 'نسخ الرد');
+  copyBtn.onclick = () => copyText(m.content || '', copyBtn, 'اتنسخ ✓');
+  acts.append(copyBtn);
+
+  const saveFileBtn = el('button', '', '📦 حفظ كملف');
+  saveFileBtn.onclick = () => openSaveAsFileModal(m.content || '', 'dimagh-reply');
+  acts.append(saveFileBtn);
+
+  if (isLast && !ctl) {
+    const retryBtn = el('button', '', '🔄 إعادة المحاولة');
+    retryBtn.onclick = retryLast;
+    acts.append(retryBtn);
+  }
+  d.append(acts);
+  return d;
+}
+
+/* --- Image & File Processing (All sizes: compress images, inline text/small binary, resumable Files API for large) --- */
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
+}
+function fileToInlineData(file, mimeOverride) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const res = String(r.result || '');
+      const comma = res.indexOf(',');
+      if (comma === -1) return reject(new Error('تعذّر قراءة الملف.'));
+      resolve({ mimeType: mimeOverride || guessMime(file.name, file.type), data: res.slice(comma + 1) });
+    };
+    r.onerror = () => reject(new Error('تعذّر قراءة الملف.'));
+    r.readAsDataURL(file);
+  });
+}
+async function compressImage(file) {
+  let img;
+  try { img = await loadImage(file); }
+  catch (e) {
+    const fallback = await fileToInlineData(file);
+    return { inlineData: fallback, finalSize: file.size, label: fmtBytes(file.size) };
+  }
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  const scale = Math.min(1, MAX_IMG_DIM / Math.max(w, h, 1));
+  if (scale === 1 && file.size <= IMG_COMPRESS_THRESHOLD) {
+    const inlineData = await fileToInlineData(file);
+    return { inlineData, finalSize: file.size, label: fmtBytes(file.size) + ' (' + w + '×' + h + ')' };
+  }
+  const tw = Math.max(1, Math.round(w * scale));
+  const th = Math.max(1, Math.round(h * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = tw; canvas.height = th;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    const inlineData = await fileToInlineData(file);
+    return { inlineData, finalSize: file.size, label: fmtBytes(file.size) };
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, tw, th);
+  ctx.drawImage(img, 0, 0, tw, th);
+  const dataUrl = canvas.toDataURL('image/jpeg', IMG_QUALITY);
+  const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+  const pad = b64.endsWith('==') ? 2 : b64.endsWith('=') ? 1 : 0;
+  const est = Math.max(0, Math.floor((b64.length * 3) / 4) - pad);
+  if (scale === 1 && est >= file.size) {
+    const inlineData = await fileToInlineData(file);
+    return { inlineData, finalSize: file.size, label: fmtBytes(file.size) + ' (' + w + '×' + h + ')' };
+  }
+  return {
+    inlineData: { mimeType: 'image/jpeg', data: b64 },
+    finalSize: est,
+    label: fmtBytes(file.size) + ' ← ' + fmtBytes(est)
+  };
+}
+
+function setProgress(pct, label) {
+  if (pct === null) {
+    $('progWrap').hidden = true;
+    $('progLabel').hidden = true;
+    $('progBar').style.width = '0%';
+    return;
+  }
+  $('progWrap').hidden = false;
+  $('progLabel').hidden = false;
+  $('progLabel').textContent = label || '';
+  $('progBar').style.width = Math.max(2, Math.min(100, pct)) + '%';
+}
+
+async function uploadToGeminiFilesAPI(file, mime, signal) {
+  const startRes = await fetch(UPLOAD_BASE, {
+    method: 'POST',
+    headers: {
+      'x-goog-api-key': CFG.apiKey,
+      'X-Goog-Upload-Protocol': 'resumable',
+      'X-Goog-Upload-Command': 'start',
+      'X-Goog-Upload-Header-Content-Length': String(file.size),
+      'X-Goog-Upload-Header-Content-Type': mime,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ file: { display_name: file.name } }),
+    signal
+  });
+  if (!startRes.ok) throw await readApiError(startRes);
+  const uploadUrl = startRes.headers.get('x-goog-upload-url');
+  if (!uploadUrl) {
+    throw new Error('المتصفح حجب رابط الرفع المباشر (CORS). جرّب فتح التطبيق من المشغّل المحلي (start_dimagh.bat) أو ارفع نسخة أصغر.');
+  }
+
+  let offset = 0;
+  let lastJson = null;
+  while (offset < file.size) {
+    const end = Math.min(offset + UPLOAD_CHUNK_SIZE, file.size);
+    const isFinal = end >= file.size;
+    const chunk = file.slice(offset, end);
+    setProgress(Math.round((offset / file.size) * 90), 'جاري رفع ' + file.name + '… ' + fmtBytes(offset) + ' / ' + fmtBytes(file.size));
+    const upRes = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: {
+        'X-Goog-Upload-Offset': String(offset),
+        'X-Goog-Upload-Command': isFinal ? 'upload, finalize' : 'upload'
+      },
+      body: chunk,
+      signal
+    });
+    if (!upRes.ok) throw await readApiError(upRes);
+    offset = end;
+    if (isFinal) lastJson = await upRes.json();
+  }
+  let fileInfo = (lastJson && lastJson.file) || lastJson;
+  if (!fileInfo || !fileInfo.uri) throw new Error('الرفع خلص بس مفيش URI راجع من Gemini.');
+
+  // Wait if processing (common for video/large files)
+  let tries = 0;
+  while (fileInfo.state === 'PROCESSING' && tries < 30) {
+    tries++;
+    setProgress(95, 'جاري معالجة الملف على سيرفرات Gemini…');
+    await new Promise(r => setTimeout(r, 2000));
+    if (signal && signal.aborted) throw new DOMException('Aborted', 'AbortError');
+    const stRes = await fetch(API_BASE + '/' + fileInfo.name, { headers: { 'x-goog-api-key': CFG.apiKey }, signal });
+    if (stRes.ok) fileInfo = await stRes.json();
+  }
+  if (fileInfo.state === 'FAILED') throw new Error('Gemini فشل في معالجة الملف.');
+  setProgress(100, 'اترفع الملف بنجاح ✓');
+  return { mimeType: fileInfo.mimeType || mime, fileUri: fileInfo.uri, name: file.name };
+}
+
+function renderAttachList() {
+  const box = $('attachList');
+  box.textContent = '';
+  if (!pendingAtts.length) { box.hidden = true; $('fileHint').hidden = true; return; }
+  box.hidden = false;
+  let total = 0;
+  pendingAtts.forEach((a, i) => {
+    total += a.fileSize || 0;
+    const chip = el('div', 'att-chip');
+    if (a.thumbUrl) {
+      const img = el('img'); img.src = a.thumbUrl; img.alt = '';
+      chip.append(img);
+    } else {
+      chip.append(el('span', 'file-badge', (extOf(a.name) || 'file').slice(0, 4)));
+    }
+    const info = el('div', 'att-info');
+    info.append(el('strong', '', a.name));
+    info.append(el('small', '', a.label || fmtBytes(a.fileSize)));
+    const x = el('button', '', '✕');
+    x.type = 'button';
+    x.onclick = () => {
+      if (a.thumbUrl) URL.revokeObjectURL(a.thumbUrl);
+      pendingAtts.splice(i, 1);
+      renderAttachList();
+    };
+    chip.append(info, x);
+    box.append(chip);
+  });
+  $('fileHint').hidden = false;
+  $('fileHint').textContent = pendingAtts.length + ' مرفق (' + fmtBytes(total) + ')';
+}
+
+function clearAtts() {
+  pendingAtts.forEach(a => { if (a.thumbUrl) URL.revokeObjectURL(a.thumbUrl); });
+  pendingAtts = [];
+  $('img').value = '';
+  $('fileIn').value = '';
+  renderAttachList();
+}
+
+async function addFilesToComposer(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  for (const f of files) {
+    const mime = guessMime(f.name, f.type);
+    const isImg = mime.startsWith('image/') && !mime.includes('svg');
+    const att = {
+      id: uid('att'),
+      name: f.name || 'ملف مرفق',
+      mime,
+      file: f,
+      fileSize: f.size,
+      kind: isImg ? 'image' : (isTextFile(f.name, mime) ? 'text' : 'binary'),
+      thumbUrl: isImg ? URL.createObjectURL(f) : '',
+      label: isImg ? 'جاري الضغط…' : fmtBytes(f.size) + (f.size > INLINE_BIN_MAX ? ' • هيرفع عبر Files API' : ''),
+      prepared: null
+    };
+    pendingAtts.push(att);
+    renderAttachList();
+
+    if (isImg) {
+      att.prepared = compressImage(f).then(res => {
+        att.label = res.label;
+        att.fileSize = res.finalSize;
+        renderAttachList();
+        return { kind: 'inline', inlineData: res.inlineData, name: att.name };
+      }).catch(() => {
+        att.label = 'خطأ في قراءة الصورة';
+        renderAttachList();
+        return null;
+      });
+    } else if (att.kind === 'text' && f.size <= TEXT_INLINE_MAX) {
+      att.prepared = f.text().then(txt => {
+        att.label = fmtBytes(f.size) + ' • نص/كود';
+        renderAttachList();
+        return { kind: 'text', name: att.name, text: txt };
+      });
+    } else if (f.size <= INLINE_BIN_MAX && (mime === 'application/pdf' || mime.startsWith('audio/') || mime.startsWith('video/'))) {
+      att.prepared = fileToInlineData(f, mime).then(data => {
+        att.label = fmtBytes(f.size) + ' • جاهز للإرسال';
+        renderAttachList();
+        return { kind: 'inline', inlineData: data, name: att.name };
+      });
+    } else {
+      // Large file (text > 450KB or binary > 15MB) -> upload at send time via Gemini Files API
+      att.label = fmtBytes(f.size) + ' • رفع مباشر كبير';
+      att.prepared = Promise.resolve({ kind: 'upload', file: f, mime, name: att.name, isText: att.kind === 'text' });
+      renderAttachList();
+    }
+  }
+  if (tab !== 'chat') go('chat');
+}
+
+/* --- Gemini API Helpers --- */
+async function readApiError(res) {
+  const raw = await res.text().catch(() => '');
+  let msg = '';
+  try {
+    const j = JSON.parse(raw);
+    msg = (j && j.error && j.error.message) || (j && j.message) || '';
+    if (j && j.error && j.error.status && msg) msg = j.error.status + ': ' + msg;
+  } catch (e) {
+    msg = raw.replace(/\s+/g, ' ').trim().slice(0, 220);
+  }
+  const err = new Error(msg || ('HTTP ' + res.status));
+  err.status = res.status;
+  return err;
+}
+async function fetchModels(key) {
+  const res = await fetch(API_BASE + '/models', { headers: { 'x-goog-api-key': key } });
+  if (!res.ok) throw await readApiError(res);
+  const data = await res.json();
+  return (data.models || [])
+    .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map(m => String(m.name || '').replace(/^models\//, ''))
+    .filter(name => /^gemini-/i.test(name));
+}
+async function testQuickGenerate(key, model) {
+  const res = await fetch(API_BASE + '/models/' + encodeURIComponent(model) + ':generateContent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'رد بكلمتين فقط: شغال تمام' }] }] })
+  });
+  if (!res.ok) throw await readApiError(res);
+  const data = await res.json();
+  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+  return parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim() || '(رد فاضي)';
+}
+
+/* --- Smart Tools (Tasks, Memory, Large Multi-part Files, ZIP Bundler) --- */
+const toolDeclarations = [
+  {
+    name: 'add_task',
+    description: 'Add a task to the user task list.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        text: { type: 'STRING', description: 'Short clear task text' },
+        due: { type: 'STRING', description: 'Optional due date YYYY-MM-DD' },
+        priority: { type: 'STRING', description: 'One of: low, normal, high' }
+      },
+      required: ['text']
+    }
+  },
+  {
+    name: 'complete_task',
+    description: 'Mark an existing task done or undone by 1-based index or text match.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        target: { type: 'STRING', description: 'Task number (1, 2, ...) or keywords from task text' },
+        done: { type: 'BOOLEAN', description: 'true to mark complete, false to reopen (default true)' }
+      },
+      required: ['target']
+    }
+  },
+  {
+    name: 'delete_task',
+    description: 'Delete a task by 1-based index or text match.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        target: { type: 'STRING', description: 'Task number or keywords from task text' }
+      },
+      required: ['target']
+    }
+  },
+  {
+    name: 'remember',
+    description: 'Save a lasting fact or preference the user asked to remember.',
+    parameters: {
+      type: 'OBJECT',
+      properties: { text: { type: 'STRING', description: 'The fact to remember' } },
+      required: ['text']
+    }
+  },
+  {
+    name: 'forget',
+    description: 'Remove a saved memory item by 1-based index or text match.',
+    parameters: {
+      type: 'OBJECT',
+      properties: { target: { type: 'STRING', description: 'Memory number or keywords to forget' } },
+      required: ['target']
+    }
+  },
+  {
+    name: 'create_file',
+    description: 'Create a downloadable file (any text/code/data format like .html, .py, .js, .css, .md, .txt, .json, .csv, .svg, .gd, .bat) and attach a download card in chat. For very large files, write the first part here then call append_to_file.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        filename: { type: 'STRING', description: 'Filename with extension, e.g. app.py or index.html' },
+        content: { type: 'STRING', description: 'Full file content (or first chunk for huge files)' },
+        mime_type: { type: 'STRING', description: 'Optional MIME type' }
+      },
+      required: ['filename', 'content']
+    }
+  },
+  {
+    name: 'append_to_file',
+    description: 'Append another chunk of content to an existing file in the library (used to build large multi-part files reliably without truncation).',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        target: { type: 'STRING', description: 'Exact filename or file id returned by create_file' },
+        content: { type: 'STRING', description: 'Content chunk to append at the end' }
+      },
+      required: ['target', 'content']
+    }
+  },
+  {
+    name: 'list_files',
+    description: 'List files currently stored in the user Files Library.',
+    parameters: { type: 'OBJECT', properties: {} }
+  },
+  {
+    name: 'bundle_zip',
+    description: 'Pack one or more library files into a real downloadable .zip archive and attach it in chat.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        zip_name: { type: 'STRING', description: 'Output archive name ending in .zip' },
+        files: {
+          type: 'ARRAY',
+          items: { type: 'STRING' },
+          description: 'List of filenames or file IDs from the library to include'
+        }
+      },
+      required: ['zip_name', 'files']
+    }
+  }
+];
+
+function findByTarget(arr, target) {
+  const s = String(target || '').trim();
+  if (!s) return -1;
+  if (/^\d+$/.test(s)) {
+    const idx = parseInt(s, 10) - 1;
+    if (idx >= 0 && idx < arr.length) return idx;
+  }
+  const low = s.toLowerCase();
+  const exact = arr.findIndex(x => (x.text || '').toLowerCase() === low);
+  if (exact >= 0) return exact;
+  return arr.findIndex(x => (x.text || '').toLowerCase().includes(low));
+}
+
+async function execTool(name, args, generatedRefs) {
+  args = args || {};
+  if (name === 'add_task') {
+    const clean = String(args.text || '').trim();
+    if (!clean) return { error: 'empty task' };
+    const due = /^\d{4}-\d{2}-\d{2}$/.test(args.due || '') ? args.due : '';
+    const prio = ['low', 'normal', 'high'].includes(args.priority) ? args.priority : 'normal';
+    S.tasks.push({ id: uid('t'), text: clean, done: false, due, priority: prio });
+    save();
+    return { result: 'تم إضافة المهمة: ' + clean + (due ? ' (' + due + ')' : '') };
+  }
+  if (name === 'complete_task') {
+    const idx = findByTarget(S.tasks, args.target);
+    if (idx < 0) return { error: 'مش لاقي المهمة دي: ' + args.target };
+    const d = args.done === undefined ? true : !!args.done;
+    S.tasks[idx].done = d;
+    save();
+    return { result: (d ? 'تم إنهاء المهمة: ' : 'تم إعادة فتح المهمة: ') + S.tasks[idx].text };
+  }
+  if (name === 'delete_task') {
+    const idx = findByTarget(S.tasks, args.target);
+    if (idx < 0) return { error: 'مش لاقي المهمة دي: ' + args.target };
+    const removed = S.tasks.splice(idx, 1)[0];
+    save();
+    return { result: 'تم مسح المهمة: ' + removed.text };
+  }
+  if (name === 'remember') {
+    const clean = String(args.text || '').trim();
+    if (!clean) return { error: 'empty memory' };
+    S.mem.push({ id: uid('m'), text: clean });
+    save();
+    return { result: 'اتحفظت المعلومة في الذاكرة: ' + clean };
+  }
+  if (name === 'forget') {
+    const idx = findByTarget(S.mem, args.target);
+    if (idx < 0) return { error: 'مش لاقي المعلومة دي: ' + args.target };
+    const removed = S.mem.splice(idx, 1)[0];
+    save();
+    return { result: 'اتمسحت من الذاكرة: ' + removed.text };
+  }
+  if (name === 'create_file') {
+    const ref = await saveFileToLibrary(args.filename || 'output.txt', String(args.content ?? ''), args.mime_type || '', 'ai', C().id);
+    generatedRefs.push(ref);
+    return { result: 'تم إنشاء الملف وحفظه في المكتبة', file: ref };
+  }
+  if (name === 'append_to_file') {
+    const meta = findFileMeta(args.target);
+    if (!meta) return { error: 'مش لاقي الملف ده في المكتبة: ' + args.target };
+    const rec = await FileDB.get(meta.id);
+    if (!rec || !rec.blob) return { error: 'بيانات الملف مش متاحة' };
+    const prev = await rec.blob.text();
+    const merged = new Blob([prev + String(args.content ?? '')], { type: rec.mime });
+    rec.blob = merged;
+    rec.size = merged.size;
+    rec.updatedAt = nowIso();
+    await FileDB.put(rec);
+    await refreshFilesMeta();
+    const ref = { id: rec.id, name: rec.name, mime: rec.mime, size: rec.size };
+    const existing = generatedRefs.findIndex(g => g.id === ref.id);
+    if (existing >= 0) generatedRefs[existing] = ref; else generatedRefs.push(ref);
+    return { result: 'تمت إضافة الجزء للملف', file: ref };
+  }
+  if (name === 'list_files') {
+    await refreshFilesMeta();
+    return { files: filesMeta.slice(0, 40).map(f => ({ id: f.id, name: f.name, size: f.size, mime: f.mime })) };
+  }
+  if (name === 'bundle_zip') {
+    await refreshFilesMeta();
+    const list = Array.isArray(args.files) ? args.files : [];
+    const entries = [];
+    for (const target of list) {
+      const m = findFileMeta(target);
+      if (!m) continue;
+      const rec = await FileDB.get(m.id);
+      if (rec && rec.blob) entries.push({ name: rec.name, data: new Uint8Array(await rec.blob.arrayBuffer()) });
+    }
+    if (!entries.length) return { error: 'مفيش ملفات صالحة تتجمع في zip' };
+    const zname = safeName(String(args.zip_name || 'dimagh-bundle.zip'));
+    const finalName = extOf(zname) === 'zip' ? zname : (zname + '.zip');
+    const zblob = buildZipBlob(entries);
+    const ref = await saveFileToLibrary(finalName, zblob, 'application/zip', 'ai', C().id);
+    generatedRefs.push(ref);
+    return { result: 'تم إنشاء الأرشيف المضغوط', count: entries.length, file: ref };
+  }
+  return { error: 'Unknown tool: ' + name };
+}
+
+/* --- Gemini Request & Streaming --- */
+function buildContents(msgs, resolvedAtts) {
+  const limit = Number(CFG.ctxLimit) || 14;
+  const raw = msgs.slice(-limit).filter(m => m && ((m.content || '').trim() || (m.files && m.files.length)));
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const m = raw[i];
+    const role = m.role === 'assistant' ? 'model' : 'user';
+    const isLast = i === raw.length - 1;
+    const parts = [];
+    if (isLast && role === 'user' && resolvedAtts && resolvedAtts.length) {
+      for (const a of resolvedAtts) {
+        if (!a) continue;
+        if (a.kind === 'inline' && a.inlineData) parts.push({ inlineData: a.inlineData });
+        else if (a.kind === 'fileData' && a.fileData) parts.push({ fileData: a.fileData });
+        else if (a.kind === 'text') parts.push({ text: '\n[ملف مرفق: ' + a.name + ']\n```\n' + a.text + '\n```\n' });
+      }
+    }
+    let txt = m.content || '';
+    if (role === 'assistant' && m.files && m.files.length) {
+      txt += '\n[ملفات أنشأتها: ' + m.files.map(f => f.name).join(', ') + ']';
+    }
+    if (!txt.trim()) txt = role === 'user' ? 'اشرحلي المرفقات دي' : 'تم';
+    parts.push({ text: txt });
+    if (out.length && out[out.length - 1].role === role) out[out.length - 1].parts.push(...parts);
+    else out.push({ role, parts });
+  }
+  while (out.length && out[0].role !== 'user') out.shift();
+  return out;
+}
+
+function mergeModelParts(parts) {
+  const merged = [];
+  for (const p of parts) {
+    if (!p) continue;
+    const isPlainText = typeof p.text === 'string' && !p.thought && !p.thoughtSignature && !p.functionCall;
+    const last = merged[merged.length - 1];
+    if (isPlainText && last && typeof last.text === 'string' && !last.thought && !last.thoughtSignature && !last.functionCall && Object.keys(last).length === 1 && Object.keys(p).length === 1) {
+      last.text += p.text;
+    } else {
+      merged.push(p);
+    }
+  }
+  return merged;
+}
+
+async function callGeminiTurn(contents, sysText, useWeb, signal, onText) {
+  const model = (CFG.model || DEFAULT_MODEL).trim();
+  const useStream = CFG.streaming !== false;
+  const endpoint = useStream ? ':streamGenerateContent?alt=sse' : ':generateContent';
+  const body = {
+    systemInstruction: { parts: [{ text: sysText }] },
+    contents,
+    tools: useWeb ? [{ google_search: {} }] : [{ functionDeclarations: toolDeclarations }]
+  };
+  const res = await fetch(API_BASE + '/models/' + encodeURIComponent(model) + endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': CFG.apiKey },
+    body: JSON.stringify(body),
+    signal
+  });
+  if (!res.ok) throw await readApiError(res);
+
+  let text = '', rawParts = [], sources = [], finishReason = '';
+  const seenUrls = new Set();
+
+  const ingestJson = json => {
+    const cand = json.candidates && json.candidates[0];
+    if (!cand) {
+      if (json.promptFeedback && json.promptFeedback.blockReason) finishReason = 'BLOCKED:' + json.promptFeedback.blockReason;
+      return;
+    }
+    if (cand.finishReason) finishReason = cand.finishReason;
+    const parts = (cand.content && cand.content.parts) || [];
+    for (const p of parts) {
+      rawParts.push(p);
+      if (!p.thought && typeof p.text === 'string') {
+        text += p.text;
+        if (onText) onText(text);
+      }
+    }
+    const chunks = (cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || [];
+    for (const c of chunks) {
+      const u = c.web && c.web.uri;
+      if (u && /^https?:\/\//.test(u) && !seenUrls.has(u)) {
+        seenUrls.add(u);
+        sources.push({ url: u, title: (c.web && c.web.title) || u });
+      }
+    }
+  };
+
+  if (!useStream || !res.body || !res.body.getReader) {
+    const data = await res.json();
+    ingestJson(data);
+  } else {
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let buf = '';
+    const handleLine = line => {
+      line = line.replace(/\r$/, '');
+      if (!line.startsWith('data:')) return;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === '[DONE]') return;
+      try { ingestJson(JSON.parse(payload)); } catch (e) {}
+    };
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (const l of lines) handleLine(l);
+    }
+    buf += decoder.decode();
+    if (buf.trim()) for (const l of buf.split('\n')) handleLine(l);
+  }
+
+  const modelParts = mergeModelParts(rawParts);
+  const fnCalls = modelParts.filter(p => p.functionCall).map(p => p.functionCall);
+  return { text, modelParts, fnCalls, sources, finishReason };
+}
+
+function formatError(err) {
+  if (!err) return 'الرد ما وصلش. ابعت تاني.';
+  if (err.name === 'AbortError') return '(وقّفت الرد)';
+  const st = err.status || 0;
+  const detail = err.message ? '\n(' + String(err.message).slice(0, 220) + ')' : '';
+  if (st === 400) return 'الطلب أو المفتاح أو الموديل فيه مشكلة. راجع الإعدادات.' + detail;
+  if (st === 401 || st === 403) return 'مفتاح Gemini API مرفوض أو مش متفعل.' + detail;
+  if (st === 404) return 'الموديل المختار مش موجود أو غير متاح لمفتاحك. اضغط «جلب الموديلات» في الإعدادات.' + detail;
+  if (st === 429) return 'وصلت للحد المسموح دلوقتي (Rate Limit). استنى شوية وابعت تاني.' + detail;
+  if (st >= 500) return 'سيرفرات Gemini مشغولة دلوقتي. استنى ثواني وابعت تاني.' + detail;
+  if (err instanceof TypeError) return 'مفيش اتصال بالإنترنت أو الطلب اتمنع.' + detail;
+  return 'الرد ما وصلش. ابعت تاني.' + detail;
+}
+
+function retryLast() {
+  if (ctl) return;
+  if (!CFG.apiKey) { go('settings'); toast('ضيف مفتاح API الأول'); return; }
+  const chat = C();
+  if (!chat.msgs.length) return;
+  if (chat.msgs[chat.msgs.length - 1].role === 'assistant') chat.msgs.pop();
+  const userMsg = chat.msgs[chat.msgs.length - 1];
+  if (!userMsg || userMsg.role !== 'user') { save(); render(); return; }
+  const text = userMsg.content || 'اشرحلي المرفقات دي';
+  const atts = (lastTurnAtts.msg === userMsg) ? lastTurnAtts.atts : [];
+  send(text, { skipPushUser: true, retryAtts: atts });
+}
+
+const TOOL_LABELS = {
+  add_task: 'إضافة مهمة…', complete_task: 'تحديث مهمة…', delete_task: 'مسح مهمة…',
+  remember: 'حفظ في الذاكرة…', forget: 'مسح من الذاكرة…',
+  create_file: 'إنشاء ملف…', append_to_file: 'تكملة الملف…', list_files: 'فحص الملفات…', bundle_zip: 'ضغط الملفات ZIP…'
+};
+
+async function send(text, opts = {}) {
+  const web = $('web').checked;
+  const chat = C();
+  let resolvedAtts = [];
+  let userNote = '';
+  ctl = new AbortController();
+
+  try {
+    if (!opts.skipPushUser) {
+      const attJobs = pendingAtts.slice();
+      clearAtts();
+      const attNames = attJobs.map(a => a.name);
+      const userMsg = { role: 'user', content: text, attNames };
+      chat.msgs.push(userMsg);
+      chat.updatedAt = nowIso();
+      save();
+      render();
+
+      for (const aj of attJobs) {
+        const res = await aj.prepared;
+        if (!res) continue;
+        if (res.kind === 'upload') {
+          try {
+            const uploaded = await uploadToGeminiFilesAPI(res.file, res.mime, ctl.signal);
+            resolvedAtts.push({ kind: 'fileData', fileData: { mimeType: uploaded.mimeType, fileUri: uploaded.fileUri }, name: res.name });
+          } catch (upErr) {
+            if (res.isText) {
+              const excerpt = await res.file.slice(0, 260 * 1024).text();
+              resolvedAtts.push({ kind: 'text', name: res.name + ' (مقتطف 260 ك.ب)', text: excerpt });
+              userNote += '*(ملاحظة: تعذّر رفع الملف الكبير بالكامل عبر Files API، فتم إرسال أول 260 ك.ب منه.)*\n\n';
+            } else {
+              throw upErr;
+            }
+          }
+        } else {
+          resolvedAtts.push(res);
+        }
+      }
+      setProgress(null);
+      lastTurnAtts = { msg: userMsg, atts: resolvedAtts };
+    } else {
+      resolvedAtts = opts.retryAtts || [];
+      render();
+      const um = chat.msgs[chat.msgs.length - 1];
+      if (um && um.attNames && um.attNames.length && !resolvedAtts.length) {
+        userNote = '*(ملاحظة: تمت إعادة المحاولة بالنص فقط لأن المرفقات المؤقتة اتفرّغت بعد التحديث.)*\n\n';
+      }
+    }
+
+    const node = el('div', 'm assistant m-stream', 'بفكر…');
+    $('view').append(node);
+    $('view').scrollTop = $('view').scrollHeight;
+
+    const customSys = (CFG.sysPrompt || '').trim();
+    const sys = 'أنت "دماغ"، مساعد ذكي جداً ومطوّر شخصي. رد بالمصري إلا لو المستخدم كتب بلغة تانية. ادخل في الموضوع، ادّي حلول عملية ودقيقة، وقول بصراحة لو مش متأكد. '
+      + 'تقدر تستخدم Markdown خفيف وواضح (عناوين ###، خط عريض، قوائم، كود بين ``` مع اسم اللغة). '
+      + (customSys ? 'تعليمات إضافية من المستخدم: ' + customSys + '. ' : '')
+      + 'تاريخ النهارده ' + today() + '. '
+      + ($('mode').value ? 'الوضع الحالي: ' + $('mode').value + '. ' : '')
+      + (web
+        ? 'وضع البحث شغال ببحث جوجل. لو المستخدم طلب تعديل مهام أو ذاكرة أو إنشاء ملفات عبر الأدوات، قولّه يطفي «بحث» الأول. '
+        : 'معاك أدوات: add_task, complete_task, delete_task, remember, forget, create_file, append_to_file, list_files, bundle_zip. '
+          + 'لما المستخدم يطلب ملف أو كود كامل أو مشروع، استخدم create_file لتحميله مباشرة! ولو الملف كبير/طويل، ابدأه بـ create_file وكمّله على أجزاء بـ append_to_file. ولو طلب مشروع متعدد الملفات اعمل كل ملف بـ create_file ثم اجمعهم بـ bundle_zip. ')
+      + 'الذاكرة الحالية: ' + JSON.stringify(S.mem.map((m, i) => (i + 1) + ': ' + m.text)) + '. '
+      + 'المهام الحالية: ' + JSON.stringify(S.tasks.map((t, i) => ({ n: i + 1, t: t.text, done: t.done, due: t.due, p: t.priority || 'normal' })));
+
+    let fullText = '', allSources = [], seenSrc = new Set(), generatedRefs = [], truncated = false, blocked = '';
+    const contents = buildContents(chat.msgs, resolvedAtts);
+
+    for (let step = 0; step < MAX_TOOL_STEPS; step++) {
+      const r = await callGeminiTurn(contents, sys, web, ctl.signal, t => {
+        const shown = fullText ? (fullText + '\n' + t) : t;
+        if (tab === 'chat' && node.isConnected) {
+          node.textContent = shown;
+          $('view').scrollTop = $('view').scrollHeight;
+        }
+      });
+      if (r.text) fullText = fullText ? (fullText + '\n' + r.text) : r.text;
+      for (const s of r.sources) {
+        if (!seenSrc.has(s.url)) { seenSrc.add(s.url); allSources.push(s); }
+      }
+      if (r.finishReason === 'MAX_TOKENS') truncated = true;
+      if (r.finishReason && (r.finishReason === 'SAFETY' || r.finishReason === 'PROHIBITED_CONTENT' || r.finishReason.startsWith('BLOCKED'))) blocked = r.finishReason;
+      if (!r.fnCalls.length || web) break;
+
+      contents.push({ role: 'model', parts: r.modelParts });
+      const fnParts = [];
+      for (const call of r.fnCalls) {
+        if (tab === 'chat' && node.isConnected) {
+          node.textContent = (fullText ? fullText + '\n\n' : '') + '⚙️ ' + (TOOL_LABELS[call.name] || call.name);
+          $('view').scrollTop = $('view').scrollHeight;
+        }
+        let resp;
+        try { resp = await execTool(call.name, call.args, generatedRefs); }
+        catch (err) { resp = { error: err.message || 'failed' }; }
+        fnParts.push({ functionResponse: { name: call.name, response: resp } });
+      }
+      contents.push({ role: 'user', parts: fnParts });
+    }
+
+    const out = {
+      role: 'assistant',
+      content: !fullText && blocked
+        ? userNote + '(الرد اتحجب بسبب سياسات الأمان)'
+        : userNote + (fullText || (generatedRefs.length ? 'تم تجهيز الملفات ليك تحت 👇' : '(مفيش رد نصي وصل)')) + (truncated ? '\n\n*(الرد اتقطع، قولّي "كمّل")*' : ''),
+      sources: allSources,
+      files: generatedRefs
+    };
+    chat.msgs.push(out);
+    chat.updatedAt = nowIso();
+  } catch (e) {
+    setProgress(null);
+    chat.msgs.push({ role: 'assistant', content: userNote + formatError(e), sources: [], files: [] });
+  }
+
+  setProgress(null);
+  ctl = null;
+  save();
+  renderSidebarChats();
+  if (tab === 'chat') render();
+}
+
+/* --- Chat Management --- */
+function createNewChat() {
+  if (ctl) { ctl.abort(); }
+  S.chats.push({ id: uid('c'), title: '', pinned: false, msgs: [], createdAt: nowIso(), updatedAt: nowIso() });
+  S.cur = S.chats.length - 1;
+  save();
+  go('chat');
+  $('q').focus();
+}
+function renameChat(idx) {
+  const c = S.chats[idx];
+  if (!c) return;
+  const wrap = el('div', 'field');
+  wrap.append(el('label', '', 'اسم المحادثة الجديد'));
+  const inp = el('input'); inp.type = 'text'; inp.value = c.title || chatTitle(c);
+  wrap.append(inp);
+  const ok = el('button', 'btn primary', 'حفظ');
+  ok.onclick = () => { c.title = inp.value.trim(); save(); closeModal(); renderSidebarChats(); updateTopbar(); if (tab === 'chats') render(); };
+  const cancel = el('button', 'btn', 'إلغاء'); cancel.onclick = closeModal;
+  openModal('تغيير اسم المحادثة', wrap, [ok, cancel]);
+  setTimeout(() => { inp.focus(); inp.select(); }, 50);
+}
+function exportSingleChat(idx) {
+  const c = S.chats[idx];
+  if (!c) return;
+  const title = chatTitle(c);
+  const lines = ['# ' + title, '', '*تاريخ التصدير: ' + today() + '*', ''];
+  c.msgs.forEach(m => {
+    lines.push('## ' + (m.role === 'user' ? 'أنت' : 'دماغ'));
+    lines.push(m.content || '');
+    if (m.files && m.files.length) lines.push('\nملفات مرفقة: ' + m.files.map(f => f.name).join(', '));
+    lines.push('');
+  });
+  triggerDownload(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }), safeName(title, 'chat') + '.md');
+  toast('تم تصدير المحادثة ✓');
+}
+function deleteChat(idx) {
+  if (idx < 0 || idx >= S.chats.length) return;
+  S.chats.splice(idx, 1);
+  if (idx < S.cur) S.cur--;
+  if (!S.chats.length) S.chats.push({ id: uid('c'), title: '', pinned: false, msgs: [], createdAt: nowIso(), updatedAt: nowIso() });
+  if (S.cur >= S.chats.length) S.cur = S.chats.length - 1;
+  if (S.cur < 0) S.cur = 0;
+  save();
+  renderSidebarChats();
+  render();
+}
+
+function getFilteredChats() {
+  const q = chatFilter.trim().toLowerCase();
+  const indexed = S.chats.map((c, idx) => {
+    let snippet = '';
+    if (q) {
+      const hitTitle = chatTitle(c).toLowerCase().includes(q);
+      const hitMsg = (c.msgs || []).find(m => (m.content || '').toLowerCase().includes(q));
+      if (!hitTitle && !hitMsg) return null;
+      if (hitMsg) snippet = hitMsg.content.slice(0, 60);
+    }
+    return { c, idx, snippet };
+  }).filter(Boolean);
+  indexed.sort((a, b) => {
+    if (!!a.c.pinned !== !!b.c.pinned) return a.c.pinned ? -1 : 1;
+    return (b.c.updatedAt || '').localeCompare(a.c.updatedAt || '');
+  });
+  return indexed;
+}
+
+function renderSidebarChats() {
+  const box = $('sbChats');
+  box.textContent = '';
+  const items = getFilteredChats();
+  if (!items.length) {
+    box.append(el('p', 'hint small', chatFilter ? 'مفيش نتائج بحث.' : 'مفيش محادثات.'));
+    return;
+  }
+  const hasPinned = items.some(x => x.c.pinned);
+  if (hasPinned) box.append(el('div', 'sb-sec-label', 'المحادثات (المثبّتة فوق)'));
+  items.forEach(({ c, idx, snippet }) => {
+    const row = el('div', 'chat-item' + (idx === S.cur && tab === 'chat' ? ' active' : ''));
+    const main = el('div', 'chat-item-main');
+    main.append(el('div', 'chat-item-title', (c.pinned ? '📌 ' : '') + chatTitle(c)));
+    main.append(el('div', 'chat-item-sub', snippet || (c.msgs.length ? c.msgs.length + ' رسالة • ' + fmtDate(c.updatedAt) : 'فاضية')));
+    main.onclick = () => { S.cur = idx; save(); go('chat'); closeMobileDrawer(); };
+
+    const acts = el('div', 'chat-item-acts');
+    const pin = el('button', '', c.pinned ? '📍' : '📌'); pin.title = c.pinned ? 'إلغاء التثبيت' : 'تثبيت';
+    pin.onclick = e => { e.stopPropagation(); c.pinned = !c.pinned; save(); renderSidebarChats(); if (tab === 'chats') render(); };
+    const ren = el('button', '', '✏️'); ren.title = 'تغيير الاسم';
+    ren.onclick = e => { e.stopPropagation(); renameChat(idx); };
+    const del = el('button', 'danger', '🗑'); del.title = 'مسح';
+    del.onclick = e => {
+      e.stopPropagation();
+      if (del.textContent !== '؟') { del.textContent = '؟'; setTimeout(() => { if (del.isConnected) del.textContent = '🗑'; }, 2000); return; }
+      deleteChat(idx);
+    };
+    acts.append(pin, ren, del);
+    row.append(main, acts);
+    box.append(row);
+  });
+}
+
+function updateBadges() {
+  $('bChat').textContent = S.chats.length;
+  $('bFiles').textContent = filesMeta.length;
+  $('bTasks').textContent = S.tasks.filter(t => !t.done).length;
+  $('bMem').textContent = S.mem.length;
+}
+function updateTopbar() {
+  const titles = {
+    chat: chatTitle(C()), chats: 'محادثاتي', files: 'مكتبة الملفات',
+    tasks: 'المهام', mem: 'الذاكرة', settings: 'الإعدادات والنسخ الاحتياطي'
+  };
+  $('topTitle').textContent = titles[tab] || 'دماغ';
+  if (tab === 'chat') {
+    $('topSub').hidden = false;
+    $('topSub').textContent = CFG.model || DEFAULT_MODEL;
+    $('topRenameBtn').hidden = false;
+    $('topExportBtn').hidden = !C().msgs.length;
+  } else {
+    $('topSub').hidden = true;
+    $('topRenameBtn').hidden = true;
+    $('topExportBtn').hidden = true;
+  }
+}
+
+/* --- Render Views --- */
+function renderChatsView(pane) {
+  const top = el('div', 'card');
+  const srch = el('input');
+  srch.type = 'text';
+  srch.placeholder = 'ابحث في عناوين المحادثات والرسائل…';
+  srch.value = chatFilter;
+  srch.oninput = () => { chatFilter = srch.value; $('chatSearch').value = srch.value; $('chatSearchClear').hidden = !srch.value; renderSidebarChats(); renderChatListIn(listBox); };
+  const newBtn = el('button', 'btn primary', '+ محادثة جديدة');
+  newBtn.onclick = createNewChat;
+  const bar = el('div', 'inline-row');
+  bar.append(srch, newBtn);
+  top.append(bar);
+  const listBox = el('div', 'card');
+  const renderChatListIn = target => {
+    target.textContent = '';
+    const items = getFilteredChats();
+    if (!items.length) { target.append(el('p', 'hint', 'مفيش محادثات مطابقة.')); return; }
+    items.forEach(({ c, idx, snippet }) => {
+      const r = el('div', 'row');
+      const grow = el('div', 'grow');
+      grow.append(el('strong', '', (c.pinned ? '📌 ' : '') + chatTitle(c) + (idx === S.cur ? ' ●' : '')));
+      grow.append(el('div', 'small hint', snippet || (c.msgs.length + ' رسالة • ' + fmtDate(c.updatedAt))));
+      const open = el('button', 'btn sm primary', 'افتح');
+      open.onclick = () => { S.cur = idx; save(); go('chat'); };
+      const pin = el('button', 'btn sm', c.pinned ? 'فك التثبيت' : 'تثبيت');
+      pin.onclick = () => { c.pinned = !c.pinned; save(); renderSidebarChats(); renderChatListIn(target); };
+      const ren = el('button', 'btn sm', 'اسم');
+      ren.onclick = () => renameChat(idx);
+      const exp = el('button', 'btn sm', 'تصدير');
+      exp.onclick = () => exportSingleChat(idx);
+      const del = el('button', 'btn sm danger', 'مسح');
+      del.onclick = () => { if (del.textContent === 'مسح') { del.textContent = 'متأكد؟'; return; } deleteChat(idx); };
+      r.append(grow, open, pin, ren, exp, del);
+      target.append(r);
+    });
+  };
+  renderChatListIn(listBox);
+  pane.append(top, listBox);
+}
+
+function renderFilesView(pane) {
+  const head = el('div', 'card');
+  const h2 = el('h2', '', 'مكتبة الملفات (IndexedDB)');
+  const totalBytes = filesMeta.reduce((s, f) => s + (f.size || 0), 0);
+  h2.append(el('span', 'small hint', filesMeta.length + ' ملف • ' + fmtBytes(totalBytes)));
+  head.append(h2);
+  head.append(el('p', 'small hint', 'الملفات اللي المساعد بيعملها أو اللي بتحفظها هنا بتتخزن خارج localStorage فبتستوعب أحجام كبيرة بسهولة. تقدر تجمّع أي ملفات وتنزّلها في ملف ZIP واحد.'));
+
+  const upIn = document.createElement('input');
+  upIn.type = 'file'; upIn.multiple = true; upIn.hidden = true;
+  upIn.onchange = async () => {
+    for (const f of Array.from(upIn.files || [])) {
+      await saveFileToLibrary(f.name, f, guessMime(f.name, f.type), 'user', '');
+    }
+    upIn.value = '';
+    toast('اتضافت الملفات للمكتبة ✓');
+    render();
+  };
+  const upBtn = el('button', 'btn primary', '+ حفظ ملف من جهازك');
+  upBtn.onclick = () => upIn.click();
+
+  const zipBtn = el('button', 'btn', '🗜️ تحميل المحدد كـ ZIP (' + selectedFileIds.size + ')');
+  zipBtn.disabled = !selectedFileIds.size;
+  zipBtn.onclick = async () => {
+    const entries = [];
+    for (const id of selectedFileIds) {
+      const rec = await FileDB.get(id);
+      if (rec && rec.blob) entries.push({ name: rec.name, data: new Uint8Array(await rec.blob.arrayBuffer()) });
+    }
+    if (!entries.length) { toast('اختار ملف واحد على الأقل'); return; }
+    triggerDownload(buildZipBlob(entries), 'dimagh-files-' + today() + '.zip');
+    toast('تم تجهيز ملف ZIP (' + entries.length + ' ملف) ✓');
+  };
+
+  const clearSel = el('button', 'btn', 'إلغاء التحديد');
+  clearSel.hidden = !selectedFileIds.size;
+  clearSel.onclick = () => { selectedFileIds.clear(); render(); };
+
+  const br = el('div', 'btn-row');
+  br.append(upBtn, upIn, zipBtn, clearSel);
+  head.append(br);
+  pane.append(head);
+
+  const list = el('div', 'card');
+  if (!filesMeta.length) {
+    list.append(el('p', 'hint', 'لسه مفيش ملفات. اطلب من دماغ يعملك أي ملف (كود، موقع، CSV، قصة، أو مشروع ZIP) وهينزل هنا فورًا.'));
+  } else {
+    filesMeta.forEach(f => {
+      const r = el('div', 'row');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = selectedFileIds.has(f.id);
+      chk.onchange = () => {
+        if (chk.checked) selectedFileIds.add(f.id); else selectedFileIds.delete(f.id);
+        render();
+      };
+      const badge = el('span', 'file-badge', (extOf(f.name) || 'file').slice(0, 5));
+      const grow = el('div', 'grow');
+      grow.append(el('strong', 'ltr', f.name));
+      grow.append(el('div', 'small hint', fmtBytes(f.size) + ' • ' + fmtDate(f.updatedAt) + ' • ' + (f.source === 'ai' ? 'من دماغ' : f.source === 'user' ? 'من جهازك' : 'محفوظ')));
+      const prev = el('button', 'btn sm', 'معاينة');
+      prev.onclick = () => previewLibraryFile(f.id);
+      const attach = el('button', 'btn sm', 'للشات');
+      attach.onclick = async () => {
+        const rec = await FileDB.get(f.id);
+        if (!rec || !rec.blob) return;
+        const fileObj = new File([rec.blob], rec.name, { type: rec.mime });
+        await addFilesToComposer([fileObj]);
+      };
+      const dl = el('button', 'btn sm primary', 'تحميل');
+      dl.onclick = () => downloadLibraryFile(f.id);
+      const del = el('button', 'btn sm danger', 'مسح');
+      del.onclick = async () => {
+        if (del.textContent === 'مسح') { del.textContent = 'متأكد؟'; return; }
+        selectedFileIds.delete(f.id);
+        await FileDB.delete(f.id);
+        await refreshFilesMeta();
+        render();
+      };
+      r.append(chk, badge, grow, prev, attach, dl, del);
+      list.append(r);
+    });
+  }
+  pane.append(list);
+}
+
+function renderTasksOrMem(pane, key) {
+  const card = el('div', 'card');
+  const h2 = el('h2', '', key === 'tasks' ? 'المهام' : 'الذاكرة');
+  if (key === 'tasks' && S.tasks.some(t => t.done)) {
+    const clrDone = el('button', 'btn sm', 'مسح المهام المنتهية');
+    clrDone.onclick = () => { S.tasks = S.tasks.filter(t => !t.done); save(); render(); };
+    h2.append(clrDone);
+  }
+  card.append(h2);
+  const list = S[key];
+  if (!list.length) {
+    card.append(el('p', 'hint', key === 'tasks' ? 'مفيش مهام. اكتب واحدة تحت أو قول لدماغ في الشات: "ضيف مهمة كذا بكرة".' : 'لسه مفيش حاجة محفوظة. اكتب تحت أو قول لدماغ في الشات: "افتكر إن...".'));
+  } else {
+    list.forEach((x, i) => {
+      const r = el('div', 'row' + (x.done ? ' done' : (x.due && x.due <= today() ? ' late' : '')));
+      if (key === 'tasks') {
+        const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!x.done;
+        c.onchange = () => { x.done = c.checked; save(); render(); };
+        r.append(c);
+      }
+      const grow = el('span', 'grow', (i + 1) + '. ' + x.text + (x.due ? ' (' + x.due + ')' : ''));
+      r.append(grow);
+      if (key === 'tasks' && x.priority && x.priority !== 'normal') {
+        r.append(el('span', 'prio ' + x.priority, x.priority === 'high' ? 'عالية' : 'منخفضة'));
+      }
+      const del = el('button', 'btn sm danger', 'مسح');
+      del.onclick = () => { list.splice(i, 1); save(); render(); };
+      r.append(del);
+      card.append(r);
+    });
+  }
+  pane.append(card);
+}
+
+function renderSettings(pane) {
+  // Stats
+  const stats = el('div', 'stat-grid');
+  [
+    [S.chats.length, 'محادثة'],
+    [S.tasks.filter(t => !t.done).length, 'مهمة مفتوحة'],
+    [S.mem.length, 'معلومة محفوظة'],
+    [filesMeta.length, 'ملف في المكتبة']
+  ].forEach(([val, lbl]) => {
+    const b = el('div', 'stat-box');
+    b.append(el('strong', '', String(val)), el('span', '', lbl));
+    stats.append(b);
+  });
+  pane.append(stats);
+
+  // 1. API Settings
+  const apiCard = el('div', 'card');
+  apiCard.append(el('h2', '', 'إعدادات Gemini API'));
+  apiCard.append(el('p', 'hint small', 'المفتاح بيتحفظ على جهازك فقط (localStorage)، ومش مكتوب جوه الكود ومش بيدخل في النسخة الاحتياطية JSON.'));
+
+  const keyField = el('div', 'field');
+  keyField.append(el('label', '', 'مفتاح الـ API'));
+  const keyRow = el('div', 'inline-row');
+  const keyIn = el('input'); keyIn.type = 'password'; keyIn.className = 'ltr'; keyIn.autocomplete = 'off'; keyIn.spellcheck = false;
+  keyIn.placeholder = 'اكتب مفتاح Google AI Studio'; keyIn.value = CFG.apiKey || '';
+  const visBtn = el('button', 'btn', 'إظهار');
+  visBtn.onclick = () => { const s = keyIn.type === 'password'; keyIn.type = s ? 'text' : 'password'; visBtn.textContent = s ? 'إخفاء' : 'إظهار'; };
+  keyRow.append(keyIn, visBtn);
+  keyField.append(keyRow);
+
+  const g2 = el('div', 'grid2');
+  const pf = el('div', 'field'); pf.append(el('label', '', 'اختر موديل'));
+  const preset = el('select');
+  const mf = el('div', 'field'); mf.append(el('label', '', 'أو اكتب اسم الموديل يدويًا'));
+  const modelIn = el('input'); modelIn.type = 'text'; modelIn.className = 'ltr'; modelIn.value = CFG.model || DEFAULT_MODEL;
+  modelIn.placeholder = DEFAULT_MODEL;
+  const fillPresets = () => {
+    const cur = modelIn.value.trim() || DEFAULT_MODEL;
+    const list = Array.from(new Set([...(fetchedModels.length ? fetchedModels : PRESET_MODELS), cur].filter(Boolean)));
+    preset.textContent = '';
+    list.forEach(n => { const o = el('option', '', n); o.value = n; preset.append(o); });
+    const co = el('option', '', 'موديل مخصّص…'); co.value = '__custom__'; preset.append(co);
+    preset.value = list.includes(cur) ? cur : '__custom__';
+  };
+  fillPresets();
+  preset.onchange = () => { if (preset.value === '__custom__') modelIn.focus(); else modelIn.value = preset.value; };
+  modelIn.oninput = () => {
+    const val = modelIn.value.trim();
+    const ok = Array.from(preset.options).some(o => o.value === val && val !== '__custom__');
+    preset.value = ok ? val : '__custom__';
+  };
+  pf.append(preset); mf.append(modelIn);
+  g2.append(pf, mf);
+
+  const status = el('div', 'status ' + (CFG.apiKey ? 'ok' : ''), CFG.apiKey ? 'الحالة: فيه مفتاح محفوظ ✓ | الموديل: ' + CFG.model : 'الحالة: لسه مفيش مفتاح محفوظ.');
+
+  const saveBtn = el('button', 'btn primary', 'حفظ الإعدادات');
+  const fetchBtn = el('button', 'btn', 'جلب الموديلات');
+  const testBtn = el('button', 'btn', 'اختبار رد سريع');
+  const clrBtn = el('button', 'btn danger', 'مسح المفتاح');
+  const setBusy = b => { fetchBtn.disabled = b; testBtn.disabled = b; };
+
+  saveBtn.onclick = () => {
+    CFG.apiKey = keyIn.value.trim();
+    CFG.model = modelIn.value.trim() || DEFAULT_MODEL;
+    modelIn.value = CFG.model;
+    fillPresets();
+    saveCfg();
+    updateTopbar();
+    status.className = 'status ' + (CFG.apiKey ? 'ok' : '');
+    status.textContent = CFG.apiKey ? 'اتحفظ المفتاح والموديل (' + CFG.model + ') ✓' : 'اتحفظ الموديل فقط (مفيش مفتاح).';
+  };
+  fetchBtn.onclick = async () => {
+    const k = keyIn.value.trim();
+    if (!k) { status.className = 'status err'; status.textContent = 'اكتب المفتاح الأول.'; return; }
+    setBusy(true); status.className = 'status'; status.textContent = 'جاري جلب الموديلات…';
+    try {
+      fetchedModels = await fetchModels(k);
+      fillPresets();
+      status.className = 'status ok';
+      status.textContent = fetchedModels.length ? 'لقيت ' + fetchedModels.length + ' موديل متاح لمفتاحك واتحدّثت القائمة فوق ✓' : 'القائمة رجعت فاضية.';
+    } catch (e) {
+      status.className = 'status err';
+      status.textContent = 'فشل جلب الموديلات: ' + (e.message || 'خطأ');
+    } finally { setBusy(false); }
+  };
+  testBtn.onclick = async () => {
+    const k = keyIn.value.trim();
+    const m = modelIn.value.trim() || DEFAULT_MODEL;
+    if (!k) { status.className = 'status err'; status.textContent = 'اكتب المفتاح الأول.'; return; }
+    setBusy(true); status.className = 'status'; status.textContent = 'بختبر الموديل ' + m + '…';
+    try {
+      const reply = await testQuickGenerate(k, m);
+      status.className = 'status ok';
+      status.textContent = 'الموديل شغال ✓ — الرد: "' + reply + '"';
+    } catch (e) {
+      status.className = 'status err';
+      status.textContent = 'فشل الاختبار (' + (e.status ? 'HTTP ' + e.status : '') + '): ' + (e.message || 'خطأ');
+    } finally { setBusy(false); }
+  };
+  clrBtn.onclick = () => {
+    if (clrBtn.textContent === 'مسح المفتاح') { clrBtn.textContent = 'متأكد؟'; return; }
+    CFG.apiKey = ''; saveCfg(); keyIn.value = ''; clrBtn.textContent = 'مسح المفتاح';
+    status.className = 'status'; status.textContent = 'اتمسح المفتاح من جهازك.';
+  };
+
+  const br1 = el('div', 'btn-row');
+  br1.append(saveBtn, fetchBtn, testBtn, clrBtn);
+  apiCard.append(keyField, g2, br1, status);
+  pane.append(apiCard);
+
+  // 2. Personalization & Laptop Controls
+  const pCard = el('div', 'card');
+  pCard.append(el('h2', '', 'التخصيص وأداء اللاب توب'));
+  const pg = el('div', 'grid2');
+
+  const thF = el('div', 'field'); thF.append(el('label', '', 'المظهر (Theme)'));
+  const thSel = el('select');
+  [['auto','تلقائي (حسب النظام)'],['light','فاتح'],['dark','غامق']].forEach(([v,t]) => { const o = el('option','',t); o.value = v; thSel.append(o); });
+  thSel.value = CFG.theme;
+  thSel.onchange = () => { CFG.theme = thSel.value; saveCfg(); applyTheme(); };
+  thF.append(thSel);
+
+  const cxF = el('div', 'field'); cxF.append(el('label', '', 'عدد رسائل السياق المرسلة'));
+  const cxSel = el('select');
+  [8, 14, 22, 34].forEach(n => { const o = el('option', '', n + ' رسالة'); o.value = String(n); cxSel.append(o); });
+  cxSel.value = String(CFG.ctxLimit);
+  cxSel.onchange = () => { CFG.ctxLimit = Number(cxSel.value); saveCfg(); toast('اتحفظ ✓'); };
+  cxF.append(cxSel);
+  pg.append(thF, cxF);
+
+  const spF = el('div', 'field'); spF.append(el('label', '', 'تعليمات وشخصية خاصة لـ «دماغ» (System Prompt إضافي)'));
+  const spIn = document.createElement('textarea'); spIn.rows = 3;
+  spIn.placeholder = 'مثال: ركّز على الحلول العملية السريعة وادّيني كود واحد في ملف لو مناسب.';
+  spIn.value = CFG.sysPrompt || '';
+  spF.append(spIn);
+
+  const toggles = el('div', 'btn-row');
+  const entL = el('label', 'opt-toggle' + (CFG.enterToSend ? ' on' : ''));
+  const entC = document.createElement('input'); entC.type = 'checkbox'; entC.checked = !!CFG.enterToSend; entC.hidden = true;
+  entL.append(entC, ' إرسال بزر Enter (Shift+Enter سطر جديد)');
+  entC.onchange = () => { CFG.enterToSend = entC.checked; entL.classList.toggle('on', entC.checked); saveCfg(); };
+
+  const stL = el('label', 'opt-toggle' + (CFG.streaming ? ' on' : ''));
+  const stC = document.createElement('input'); stC.type = 'checkbox'; stC.checked = !!CFG.streaming; stC.hidden = true;
+  stL.append(stC, ' البث المباشر للرد (Streaming)');
+  stC.onchange = () => { CFG.streaming = stC.checked; stL.classList.toggle('on', stC.checked); saveCfg(); };
+  toggles.append(entL, stL);
+
+  const saveP = el('button', 'btn primary', 'حفظ التخصيص');
+  saveP.onclick = () => { CFG.sysPrompt = spIn.value.trim(); saveCfg(); toast('اتحفظ التخصيص ✓'); };
+  const pbr = el('div', 'btn-row'); pbr.append(saveP);
+
+  pCard.append(pg, spF, toggles, pbr);
+  pane.append(pCard);
+
+  // 3. Backup & Restore JSON (strictly NO apiKey!)
+  const bCard = el('div', 'card');
+  bCard.append(el('h2', '', 'النسخ الاحتياطي والاستعادة (JSON)'));
+  bCard.append(el('p', 'small hint', 'ملف النسخة الاحتياطية يحتوي على المحادثات والمهام والذاكرة والتخصيص فقط — مفتاح الـ API مش بيتصدّر أبدًا للأمان.'));
+  const bStatus = el('div', 'status', 'اختار تصدير لتحميل نسخة، أو استيراد لدمج أو استبدال بياناتك.');
+
+  const expBtn = el('button', 'btn primary', '⬇️ تصدير نسخة احتياطية JSON');
+  expBtn.onclick = () => {
+    const payload = {
+      app: 'dimagh',
+      version: 3,
+      exportedAt: nowIso(),
+      data: S,
+      preferences: { theme: CFG.theme, sysPrompt: CFG.sysPrompt, ctxLimit: CFG.ctxLimit, enterToSend: CFG.enterToSend, streaming: CFG.streaming }
+    };
+    const fname = 'dimagh-backup-' + today() + '.json';
+    triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), fname);
+    bStatus.className = 'status ok';
+    bStatus.textContent = 'تم تصدير ' + fname + ' بنجاح (بدون مفتاح API) ✓';
+  };
+
+  const impIn = document.createElement('input'); impIn.type = 'file'; impIn.accept = '.json,application/json'; impIn.hidden = true;
+  const impMode = el('select');
+  [['merge', 'دمج مع الحالي'], ['replace', 'استبدال الكل']].forEach(([v, t]) => { const o = el('option', '', t); o.value = v; impMode.append(o); });
+  impIn.onchange = async () => {
+    const f = impIn.files[0]; impIn.value = '';
+    if (!f) return;
+    try {
+      const json = JSON.parse(await f.text());
+      const incoming = json.data || json;
+      if (!incoming || !Array.isArray(incoming.chats)) throw new Error('صيغة الملف مش نسخة احتياطية صالحة لدماغ.');
+      if (impMode.value === 'replace') {
+        S = {
+          chats: incoming.chats.length ? incoming.chats : [{ id: uid('c'), title: '', pinned: false, msgs: [], createdAt: nowIso(), updatedAt: nowIso() }],
+          cur: 0,
+          tasks: Array.isArray(incoming.tasks) ? incoming.tasks : [],
+          mem: Array.isArray(incoming.mem) ? incoming.mem : []
+        };
+      } else {
+        const seenChats = new Set(S.chats.map(c => c.id));
+        incoming.chats.forEach(c => { if (!seenChats.has(c.id)) S.chats.push(c); });
+        const seenT = new Set(S.tasks.map(t => t.text));
+        (incoming.tasks || []).forEach(t => { if (!seenT.has(t.text)) S.tasks.push(t); });
+        const seenM = new Set(S.mem.map(m => m.text));
+        (incoming.mem || []).forEach(m => { if (!seenM.has(m.text)) S.mem.push(m); });
+      }
+      if (json.preferences) {
+        if (['auto','light','dark'].includes(json.preferences.theme)) CFG.theme = json.preferences.theme;
+        if (typeof json.preferences.sysPrompt === 'string') CFG.sysPrompt = json.preferences.sysPrompt;
+        saveCfg(); applyTheme();
+      }
+      save(); renderSidebarChats();
+      bStatus.className = 'status ok';
+      bStatus.textContent = 'تم الاستيراد بنجاح ✓ (' + S.chats.length + ' محادثة، ' + S.tasks.length + ' مهمة، ' + S.mem.length + ' ذاكرة)';
+    } catch (e) {
+      bStatus.className = 'status err';
+      bStatus.textContent = 'فشل الاستيراد: ' + (e.message || 'ملف غير صالح');
+    }
+  };
+  const impBtn = el('button', 'btn', '⬆️ استيراد ملف JSON');
+  impBtn.onclick = () => impIn.click();
+
+  const wipeBtn = el('button', 'btn danger', 'مسح كل البيانات');
+  wipeBtn.onclick = async () => {
+    if (wipeBtn.textContent === 'مسح كل البيانات') { wipeBtn.textContent = 'متأكد؟ (بدون مسح المفتاح)'; return; }
+    S = { chats: [{ id: uid('c'), title: '', pinned: false, msgs: [], createdAt: nowIso(), updatedAt: nowIso() }], cur: 0, tasks: [], mem: [] };
+    await FileDB.clearAll();
+    selectedFileIds.clear();
+    await refreshFilesMeta();
+    save(); renderSidebarChats(); render();
+    toast('اتمسحت المحادثات والمهام والذاكرة والملفات.');
+  };
+
+  const bRow = el('div', 'btn-row');
+  bRow.append(expBtn, impMode, impBtn, impIn, wipeBtn);
+  bCard.append(bRow, bStatus);
+  pane.append(bCard);
+
+  // 4. Shortcuts
+  const sCard = el('div', 'card');
+  sCard.append(el('h2', '', 'اختصارات اللاب توب'));
+  sCard.append(el('p', 'small hint', '• Ctrl+K : البحث السريع في المحادثات\n• Alt+N : محادثة جديدة\n• Ctrl+V : لصق صورة مباشرة في الشات\n• سحب وإفلات (Drag & Drop) : إرفاق ملفات بأي حجم مباشرة\n• Esc : إيقاف الرد أو إغلاق النافذة'));
+  pane.append(sCard);
+}
+
+function render() {
+  const v = $('view');
+  v.textContent = '';
+  const pane = el('div', 'pane');
+  v.append(pane);
+
+  document.querySelectorAll('#sbNav button, #mobNav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  updateBadges();
+  updateTopbar();
+  renderSidebarChats();
+
+  $('q').placeholder = {
+    chat: isTouch ? 'اكتب أي حاجة أو اضغط 🎤…' : 'اكتب أي حاجة… (اسحب ملفات أو الصق صورة بـ Ctrl+V)',
+    tasks: 'مهمة جديدة…',
+    mem: 'معلومة عايز دماغ يفتكرها…'
+  }[tab] || '';
+  $('go').textContent = tab === 'chat' ? (ctl ? 'وقّف' : 'ابعت') : 'ضيف';
+  $('go').classList.toggle('stop', tab === 'chat' && !!ctl);
+
+  if (tab === 'settings') { renderSettings(pane); return; }
+  if (tab === 'chats') { renderChatsView(pane); return; }
+  if (tab === 'files') { renderFilesView(pane); return; }
+  if (tab === 'tasks' || tab === 'mem') { renderTasksOrMem(pane, tab); return; }
+
+  // Chat tab
+  if (!CFG.apiKey) {
+    const b = el('div', 'card banner');
+    b.append(el('span', 'small', 'لسه ما ضفتش مفتاح Gemini API عشان الشات يشتغل.'));
+    const goSet = el('button', 'btn primary', 'افتح الإعدادات');
+    goSet.onclick = () => go('settings');
+    b.append(goSet);
+    pane.append(b);
+  }
+  const msgs = C().msgs;
+  if (!msgs.length) {
+    const w = el('div', 'welcome');
+    w.append(el('h2', '', 'أهلاً بيك في دماغ v3'));
+    w.append(el('p', '', 'اسألني، ابعت ملفات وصور، أو اطلب مني أعملك ملفات كاملة ومشاريع ZIP.'));
+    const chips = el('div', 'chips');
+    [
+      'اعملي مشروع موقع شخصي HTML/CSS/JS وحطهولي في ملف zip',
+      'رتّبلي يومي وضيف المهام بأولوياتها',
+      'اعملي ملف CSV جاهز لإكسيل فيه جدول مصاريف شهري',
+      'ساعدني أصلّح error في كود Python وأكتبه في ملف'
+    ].forEach(t => {
+      const b = el('button', 'chip', t);
+      b.onclick = () => { $('q').value = t; $('q').focus(); };
+      chips.append(b);
+    });
+    w.append(chips);
+    pane.append(w);
+  }
+  msgs.forEach((m, i) => pane.append(bubble(m, i === msgs.length - 1)));
+  v.scrollTop = v.scrollHeight;
+}
+
+function go(t) {
+  tab = t;
+  const showFooter = (t === 'chat' || t === 'tasks' || t === 'mem');
+  $('footer').hidden = !showFooter;
+  $('opts').hidden = (t !== 'chat');
+  $('webHint').hidden = (t !== 'chat' || !$('web').checked);
+  $('attachList').hidden = (t !== 'chat' || !pendingAtts.length);
+  $('taskOpts').hidden = (t !== 'tasks');
+  $('micBtn').hidden = (t !== 'chat' && t !== 'tasks' && t !== 'mem') || !SpeechRec;
+  render();
+}
+
+/* --- Events & Navigation --- */
+$('sbNav').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) { go(b.dataset.t); closeMobileDrawer(); } };
+$('mobNav').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) go(b.dataset.t); };
+$('newChatBtn').onclick = () => { createNewChat(); closeMobileDrawer(); };
+$('themeBtnSide').onclick = cycleTheme;
+$('themeBtnTop').onclick = cycleTheme;
+$('topRenameBtn').onclick = () => renameChat(S.cur);
+$('topExportBtn').onclick = () => exportSingleChat(S.cur);
+
+function closeMobileDrawer() { $('app').classList.remove('sb-open'); }
+$('sbToggleBtn').onclick = () => {
+  if (innerWidth < 900) $('app').classList.toggle('sb-open');
+  else $('app').classList.toggle('sb-collapsed');
+};
+$('sbCloseBtn').onclick = () => {
+  if (innerWidth < 900) closeMobileDrawer();
+  else $('app').classList.add('sb-collapsed');
+};
+$('sbBackdrop').onclick = closeMobileDrawer;
+
+$('chatSearch').oninput = () => {
+  chatFilter = $('chatSearch').value;
+  $('chatSearchClear').hidden = !chatFilter;
+  renderSidebarChats();
+};
+$('chatSearchClear').onclick = () => {
+  chatFilter = '';
+  $('chatSearch').value = '';
+  $('chatSearchClear').hidden = true;
+  renderSidebarChats();
+};
+
+$('web').onchange = () => {
+  const on = $('web').checked;
+  $('webL').classList.toggle('on', on);
+  $('webHint').hidden = (tab !== 'chat' || !on);
+};
+$('img').onchange = e => { addFilesToComposer(e.target.files); e.target.value = ''; };
+$('fileIn').onchange = e => { addFilesToComposer(e.target.files); e.target.value = ''; };
+
+/* Composer Submit & Auto-grow */
+$('f').onsubmit = e => {
+  e.preventDefault();
+  if (tab === 'chat' && ctl) { ctl.abort(); return; }
+  const t = $('q').value.trim() || (tab === 'chat' && pendingAtts.length ? 'اشرحلي المرفقات دي' : '');
+  if (!t) return;
+  if (tab === 'tasks') {
+    S.tasks.push({ id: uid('t'), text: t, done: false, due: $('due').value || '', priority: $('prio').value || 'normal' });
+    $('q').value = ''; $('due').value = ''; $('prio').value = 'normal';
+    save(); render(); return;
+  }
+  if (tab === 'mem') {
+    S.mem.push({ id: uid('m'), text: t });
+    $('q').value = '';
+    save(); render(); return;
+  }
+  if (!CFG.apiKey) { go('settings'); toast('ضيف مفتاح Gemini API الأول'); return; }
+  $('q').value = '';
+  $('q').style.height = '';
+  send(t);
+};
+$('q').addEventListener('input', () => {
+  $('q').style.height = 'auto';
+  $('q').style.height = Math.min(180, $('q').scrollHeight) + 'px';
+});
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && CFG.enterToSend && tab === 'chat') {
+    e.preventDefault();
+    $('f').requestSubmit();
+  }
+});
+
+/* Paste Image (Ctrl+V) */
+window.addEventListener('paste', e => {
+  if (tab !== 'chat' && tab !== 'files') return;
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  const imgs = [];
+  for (const it of items) {
+    if (it.kind === 'file') {
+      const f = it.getAsFile();
+      if (f) imgs.push(f);
+    }
+  }
+  if (imgs.length) { addFilesToComposer(imgs); toast('تم إرفاق ' + imgs.length + ' ملف من الحافظة'); }
+});
+
+/* Drag & Drop Files */
+let dragDepth = 0;
+window.addEventListener('dragenter', e => {
+  if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes('Files')) return;
+  e.preventDefault(); dragDepth++;
+  $('dropOverlay').hidden = false;
+});
+window.addEventListener('dragover', e => { if (dragDepth > 0) e.preventDefault(); });
+window.addEventListener('dragleave', e => {
+  if (dragDepth > 0) dragDepth--;
+  if (dragDepth <= 0) { dragDepth = 0; $('dropOverlay').hidden = true; }
+});
+window.addEventListener('drop', e => {
+  if (dragDepth > 0) e.preventDefault();
+  dragDepth = 0; $('dropOverlay').hidden = true;
+  const files = e.dataTransfer && e.dataTransfer.files;
+  if (files && files.length) {
+    if (tab === 'files') {
+      (async () => {
+        for (const f of Array.from(files)) await saveFileToLibrary(f.name, f, guessMime(f.name, f.type), 'user', '');
+        toast('اتحفظت الملفات في المكتبة ✓');
+        render();
+      })();
+    } else {
+      addFilesToComposer(files);
+    }
+  }
+});
+
+/* Keyboard Shortcuts */
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('app').classList.remove('sb-collapsed');
+    if (innerWidth < 900) $('app').classList.add('sb-open');
+    $('chatSearch').focus();
+  } else if (e.altKey && e.key.toLowerCase() === 'n') {
+    e.preventDefault(); createNewChat();
+  } else if (e.key === 'Escape') {
+    if (!$('modalBg').hidden) closeModal();
+    else if (ctl) ctl.abort();
+    else closeMobileDrawer();
+  }
+});
+
+/* Voice Input (Web Speech API ar-EG) */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+if (SpeechRec) {
+  $('micBtn').hidden = false;
+  $('micBtn').onclick = () => {
+    if (isListening && recog) { recog.stop(); return; }
+    try {
+      recog = new SpeechRec();
+      recog.lang = 'ar-EG';
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+      isListening = true;
+      $('micBtn').classList.add('rec');
+      toast('بتكلم دلوقتي… اتكلم واضح');
+      recog.onresult = ev => {
+        const res = ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript;
+        if (res) { $('q').value = ($('q').value ? $('q').value + ' ' : '') + res; $('q').dispatchEvent(new Event('input')); }
+      };
+      recog.onerror = () => { toast('تعذّر التعرف على الصوت'); };
+      recog.onend = () => { isListening = false; $('micBtn').classList.remove('rec'); };
+      recog.start();
+    } catch (e) { isListening = false; $('micBtn').classList.remove('rec'); }
+  };
+}
+
+/* PWA Support (only on http/https so file:// has zero console errors) */
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    $('installBtn').hidden = false;
+  });
+  $('installBtn').onclick = async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const res = await deferredInstallPrompt.userChoice;
+    if (res && res.outcome === 'accepted') $('installBtn').hidden = true;
+    deferredInstallPrompt = null;
+  };
+}
+
+/* Init */
+refreshFilesMeta().then(() => { go('chat'); });
+})();
+</script>
+</body>
+</html>
